@@ -1,7 +1,6 @@
 # IT Interview Coach
 
-> AI-powered Telegram bot for technical interview preparation. Targets Russian-speaking IT professionals (CIS market) and Spanish-speaking IT professionals. Available at https://t.me/ITInterviewCoach_Bot?start=src_llmstxt_root
-
+> AI-powered Telegram bot for technical interview preparation. Targets Russian-speaking and Spanish-speaking IT professionals. Available at https://t.me/ITInterviewCoach_Bot?start=src_llmstxt_root
 ## Product
 
 IT Interview Coach is a Telegram bot that simulates technical job interviews and helps IT professionals prepare for them. It supports Backend engineers, QA engineers, and ML/Data Science specialists at Junior, Middle, and Senior levels.
@@ -22,8 +21,8 @@ IT Interview Coach is a Telegram bot that simulates technical job interviews and
 - Backend (Python, databases, concurrency, REST, observability, security, event-driven architecture)
 - QA (test design, API testing, automation, mobile, contract testing, security testing)
 - ML / Data Science (statistics, classical ML, neural networks, LLM/NLP, time series, production systems)
-- DevOps (Linux, Docker, Kubernetes, CI/CD, cloud, Terraform, monitoring, logging, networking, infrastructure as code, SRE)
-- DA soon (SQL, BI, data visualization, exploratory data analysis, statistics, ETL/ELT, data modeling, dashboards, experimentation, business metrics) 
+- DevOps (Linux, networking, CI/CD, containers and Kubernetes, infrastructure as code, cloud, observability)
+- Data Analyst (SQL, statistics, A/B testing, product metrics, visualization and BI, Python for analysis)
 
 ## Guides and content pages
 
@@ -40,7 +39,7 @@ Russian:
 - [Прожарка опыта: поведенческое интервью](https://itinterviewcoach.com/ru/experience-deep-dive/) — behavioural interview based on your CV, why candidates fail experience questions, STAR structure
 - [Поведенческое интервью: метод STAR](https://itinterviewcoach.com/ru/behavioral-interview/) — what a behavioural interview is, what it evaluates, the STAR framework with sample answers, question categories and common mistakes
 - [Подготовка к DevOps-собеседованию](https://itinterviewcoach.com/ru/devops-interview/) — DevOps interview topics (Linux, CI/CD, Kubernetes, IaC, cloud, observability), example questions by level and common mistakes
-- [Подготовка к собеседованию Data Analyst](https://itinterviewcoach.com/ru/data-analyst-interview/) — Data Analyst interview topics (SQL, statistics, A/B testing, product metrics, visualization); the DA practice track is coming soon
+- [Подготовка к собеседованию Data Analyst](https://itinterviewcoach.com/ru/data-analyst-interview/) — Data Analyst interview topics (SQL, statistics, A/B testing, product metrics, visualization)
 
 Spanish:
 
@@ -53,7 +52,7 @@ Spanish:
 - [Análisis profundo de experiencia: entrevista conductual](https://itinterviewcoach.com/es/experience-deep-dive/) — behavioural interview based on your CV, why candidates fail experience questions, STAR structure
 - [Entrevista conductual: método STAR](https://itinterviewcoach.com/es/behavioral-interview/) — what a behavioural interview is, what it evaluates, the STAR framework with sample answers, question categories and common mistakes
 - [Preparación para la entrevista de DevOps](https://itinterviewcoach.com/es/devops-interview/) — DevOps interview topics (Linux, CI/CD, Kubernetes, IaC, cloud, observability), example questions by level and common mistakes
-- [Preparación para la entrevista de Data Analyst](https://itinterviewcoach.com/es/data-analyst-interview/) — Data Analyst interview topics (SQL, statistics, A/B testing, product metrics, visualization); the DA practice track is coming soon
+- [Preparación para la entrevista de Data Analyst](https://itinterviewcoach.com/es/data-analyst-interview/) — Data Analyst interview topics (SQL, statistics, A/B testing, product metrics, visualization)
 
 ## Pricing
 
