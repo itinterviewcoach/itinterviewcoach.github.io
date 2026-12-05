@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Preguntas de entrevista Backend con respuestas: Junior, Middle y Senior | IT Interview Coach</title>
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="description" content="14 preguntas de entrevista Backend con respuestas breves, de Junior a Senior: bases de datos, índices y transacciones, APIs REST y JWT, cache, CAP y rate limiting.">
+<link rel="canonical" href="https://itinterviewcoach.com/es/preguntas-entrevista-backend/">
+<link rel="alternate" hreflang="es" href="https://itinterviewcoach.com/es/preguntas-entrevista-backend/">
+<meta name="robots" content="index, follow">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://itinterviewcoach.com/es/preguntas-entrevista-backend/">
+<meta property="og:title" content="Preguntas de entrevista Backend con respuestas: Junior, Middle y Senior">
+<meta property="og:description" content="14 preguntas de entrevista Backend con respuestas breves, de Junior a Senior: bases de datos, índices y transacciones, APIs REST y JWT, cache, CAP y rate limiting.">
+<meta property="og:image" content="https://itinterviewcoach.com/og-image.png">
+
+<!-- Schema.org Article -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Preguntas de entrevista Backend con respuestas: Junior, Middle y Senior",
+  "description": "14 preguntas de entrevista Backend con respuestas breves, de Junior a Senior: bases de datos, índices y transacciones, APIs REST y JWT, cache, CAP y rate limiting.",
+  "inLanguage": "es",
+  "url": "https://itinterviewcoach.com/es/preguntas-entrevista-backend/",
+  "author": {
+    "@type": "Organization",
+    "name": "IT Interview Coach",
+    "url": "https://itinterviewcoach.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "IT Interview Coach",
+    "url": "https://itinterviewcoach.com"
+  }
+}
+</script>
+<style>
+  :root {
+    --bg: #1d242b;
+    --bg2: #232e38;
+    --bg3: #2a3646;
+    --border: #2e3d4e;
+    --text: #f9fafb;
+    --muted: #8899bb;
+    --accent: #5065b9;
+    --accent2: #afcbfd;
+    --warn: #ff6b35;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Sora', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 48px 48px;
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 48px;
+    background: rgba(10,12,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  .article-hero {
+    position: relative;
+    z-index: 1;
+    padding: 160px 48px 40px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .breadcrumbs {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+
+  .breadcrumbs a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .breadcrumbs a:hover { color: var(--accent2); }
+
+  h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 20px;
+  }
+
+  h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .article-lead {
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 640px;
+    margin-bottom: 8px;
+  }
+
+  article {
+    position: relative;
+    z-index: 1;
+    padding: 40px 48px 80px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  article h2 {
+    font-size: clamp(24px, 3.2vw, 32px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin: 56px 0 20px;
+  }
+
+  article h2::before {
+    content: '// ';
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.7em;
+  }
+
+  article h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 36px 0 14px;
+    letter-spacing: -0.01em;
+  }
+
+  article p {
+    font-size: 15px;
+    color: #c5cede;
+    margin-bottom: 18px;
+    max-width: 720px;
+  }
+
+  article strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  article ul, article ol {
+    margin: 0 0 18px 22px;
+    max-width: 700px;
+  }
+
+  article li {
+    font-size: 15px;
+    color: #c5cede;
+    margin-bottom: 10px;
+  }
+
+  article li::marker {
+    color: var(--accent);
+  }
+
+  .info-block {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    padding: 20px 28px;
+    margin: 28px 0;
+    max-width: 720px;
+  }
+
+  .info-block p {
+    margin-bottom: 0;
+    font-size: 14px;
+  }
+
+  /* TOPIC GRID */
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin: 24px 0;
+    max-width: 720px;
+  }
+
+  .topic-card {
+    background: var(--bg);
+    padding: 22px 24px;
+    transition: background 0.2s;
+  }
+
+  .topic-card:hover { background: var(--bg2); }
+
+  .topic-card h4 {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+    letter-spacing: 0.02em;
+  }
+
+  .topic-card p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 0;
+    line-height: 1.6;
+  }
+
+  .example-q {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 18px 24px;
+    margin: 16px 0;
+    max-width: 720px;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .example-q .q-label {
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 10px;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .example-q .q-hint {
+    display: block;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .example-q .q-hint::before {
+    content: '→ Qué evalúa: ';
+    color: var(--accent2);
+  }
+
+  .cta-block {
+    background: var(--bg3);
+    border: 1px solid var(--accent);
+    padding: 40px;
+    margin: 56px 0 0;
+    max-width: 720px;
+  }
+
+  .cta-block h3 {
+    margin-top: 0;
+    font-size: 22px;
+  }
+
+  .cta-block p {
+    margin-bottom: 24px;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--accent);
+    color: #000;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(80,101,185,0.35); }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 24px;
+    max-width: 720px;
+  }
+
+  .faq-item {
+    background: var(--bg);
+    padding: 24px 28px;
+    transition: background 0.2s;
+  }
+
+  .faq-item:hover { background: var(--bg2); }
+
+  .faq-q {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.01em;
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+
+  .faq-q::before {
+    content: 'Q: ';
+    color: var(--accent);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+
+  .faq-a {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 24px;
+    max-width: 720px;
+  }
+
+  .related-card {
+    background: var(--bg);
+    padding: 24px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .related-card:hover { background: var(--bg3); }
+
+  .related-card .rc-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .related-card .rc-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  footer {
+    position: relative; z-index: 1;
+    border-top: 1px solid var(--border);
+    padding: 40px 48px;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  .footer-info {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 2;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .footer-links a {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--accent); }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .article-hero, article { padding-left: 24px; padding-right: 24px; }
+    footer { padding: 32px 24px; flex-direction: column; }
+    h1 { font-size: 32px; }
+  }
+
+  .example-q .q-answer {
+    display: block;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .example-q .q-answer::before {
+    content: 'Respuesta breve: ';
+    color: var(--accent2);
+    font-weight: 700;
+  }
+  .example-q .q-text { display: block; font-weight: 400; }
+  .example-q .q-answer::before { font-family: var(--mono); font-size: 12px; }
+</style><script data-goatcounter="https://itinterviewcoach.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+
+<nav>
+  <a href="/es/" class="nav-logo">IT_INTERVIEW_COACH</a>
+  <ul class="nav-links">
+    <li><a href="/es/#features">Funciones</a></li>
+    <li><a href="/es/#pricing">Precios</a></li>
+    <li><a href="/es/#faq">FAQ</a></li>
+    <li><a href="/ru/backend-interview/" style="color:var(--muted);font-size:13px;">RU</a></li>
+    <li><a href="/" style="color:var(--muted);font-size:13px;">EN</a></li>
+  </ul>
+</nav>
+
+<div class="article-hero">
+  <div class="breadcrumbs"><a href="/es/">IT Interview Coach</a> / <a href="/es/backend-interview/">Entrevista de Backend</a> / Preguntas</div>
+  <h1>Preguntas de entrevista Backend <em>con respuestas</em></h1>
+  <p class="article-lead">14 preguntas del banco revisado de IT Interview Coach, de Junior a Senior: bases de datos, índices y transacciones, APIs REST y JWT, cache, CAP y rate limiting. Cada una con una respuesta breve que recoge lo que el entrevistador espera oír.</p>
+  <p style="margin-top:24px"><a data-goatcounter-click="tg-src_web_preguntas-backend_es-top" href="https://t.me/ITInterviewCoach_Bot?start=src_web_preguntas-backend_es" class="btn-primary" style="margin-right:14px">▶ Practicar gratis en Telegram</a><span style="display:inline-block;margin-top:8px;color:var(--muted);font-size:14px">Primera sesión sin pago</span></p>
+</div>
+
+<article>
+
+<h2>Cómo usar estas preguntas</h2>
+
+<p>Antes de leer la respuesta, contesta en voz alta como en una entrevista real: en uno o dos minutos y con tus propias palabras. Después compara: las respuestas breves recogen los puntos que el entrevistador suele esperar, no un texto para memorizar. Si en una pregunta te faltan dos o más de esos puntos, ese tema merece repaso.</p>
+
+<h2>Junior — conceptos básicos</h2>
+
+<div class="example-q">
+  <span class="q-label">Bases de datos · Junior</span>
+  <span class="q-text">¿Qué es el problema de las consultas N+1?</span>
+  <span class="q-answer">Es cuando cargar una lista de N elementos provoca una consulta para traer la lista y después una consulta adicional por cada elemento para traer sus datos relacionados: 1 + N consultas en lugar de un número pequeño y constante. Suele aparecer al acceder en un bucle a relaciones con carga lazy del ORM. El problema es que esas muchas consultas pequeñas se suman y la operación se vuelve más lenta a medida que crece N.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">Bases de datos · Junior</span>
+  <span class="q-text">¿Qué es un nivel de aislamiento de transacciones y qué controla?</span>
+  <span class="q-answer">El nivel de aislamiento controla cuánto puede ver una transacción en curso de los efectos de otras transacciones concurrentes. Los niveles bajos, como READ COMMITTED, dejan ver los cambios recién confirmados por otros y permiten algunas anomalías; los altos, como SERIALIZABLE, dan un aislamiento más fuerte, como si las transacciones se ejecutaran una detrás de otra, a cambio de más coste. Los niveles habituales: READ COMMITTED, REPEATABLE READ y SERIALIZABLE.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">APIs · Junior</span>
+  <span class="q-text">¿Qué significa que un método HTTP o una operación de API sea idempotente?</span>
+  <span class="q-answer">Idempotente significa que repetir la misma petición varias veces deja el estado del servidor igual que hacerla una sola vez. GET solo lee y no cambia nada; PUT fija un recurso en un estado concreto, así que repetirlo fija el mismo estado; DELETE deja el recurso borrado tras la primera llamada. POST no es idempotente: cada llamada normalmente crea un recurso nuevo, así que repetirla crea duplicados.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">APIs · Junior</span>
+  <span class="q-text">¿Qué es un JWT (JSON Web Token) y cómo se usa para autenticación?</span>
+  <span class="q-answer">Un JWT es un token compacto y autocontenido que lleva un conjunto de claims (id de usuario, roles, caducidad) en JSON, codificado y firmado. Tras el login, el servidor emite un JWT firmado; el cliente lo envía en cada petición, normalmente en la cabecera Authorization, y el servidor verifica la firma y lee los claims para autenticar la petición sin buscar la sesión en ningún almacén.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">Diseño de sistemas · Junior</span>
+  <span class="q-text">¿Qué es un cache y qué problema resuelve el caching?</span>
+  <span class="q-answer">Un cache es un almacén rápido, normalmente en memoria, que guarda copias de datos o resultados calculados para servir las lecturas repetidas sin repetir el trabajo caro, como volver a consultar la base de datos. La primera lectura hace el trabajo y guarda el resultado; las siguientes lecturas de lo mismo salen del cache. Ayuda cuando los mismos datos se leen una y otra vez, y además reduce la carga sobre la fuente lenta.</span>
+</div>
+
+<h2>Middle — cómo funciona por dentro y qué elegir</h2>
+
+<div class="example-q">
+  <span class="q-label">Bases de datos · Middle</span>
+  <span class="q-text">¿Por qué un índice B-tree convierte una búsqueda WHERE id = $1 de leer toda la tabla a leer solo unas pocas páginas? Explica desde la estructura del índice por qué la búsqueda es aproximadamente logarítmica y no lineal en el número de filas.</span>
+  <span class="q-answer">Un B-tree guarda los valores indexados ordenados en un árbol balanceado y poco profundo: cada nodo divide el rango de claves, así que para encontrar un valor se empieza en la raíz y se sigue un solo hijo por nivel, descartando la mayoría de las claves restantes en cada paso. El coste de la búsqueda es proporcional a la altura del árbol, unas log(n) visitas a nodos: incluso con millones de filas son pocos niveles, es decir, unas pocas páginas leídas, frente a un scan secuencial que revisa cada fila. Por eso el índice ayuda en búsquedas por igualdad y por rango, y solo cuando la consulta puede aprovechar ese orden.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">Bases de datos · Middle</span>
+  <span class="q-text">En una tabla users puedes indexar email (casi todos los valores únicos) o is_active (un booleano true en ~95% de las filas), y una consulta filtra por una de las dos. ¿Cuál columna vale la pena indexar y cuál no, y qué regla lo decide?</span>
+  <span class="q-answer">Conviene indexar email, la columna de alta selectividad: una búsqueda por igualdad devuelve una fila o muy pocas, y el índice permite ir directo a ellas. is_active = true, que coincide con ~95% de las filas, es mala candidata: un filtro que devuelve casi toda la tabla sale más barato como scan secuencial que como index scan con una lectura de la tabla por cada fila, y el planificador normalmente ignorará ese índice. Regla: indexar columnas de WHERE/JOIN que filtran a una fracción pequeña de filas, no un booleano o enum de baja cardinalidad por sí solo; y recordar que cada índice encarece las escrituras.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">APIs · Middle</span>
+  <span class="q-text">¿Por qué un servidor puede validar un JWT y confiar en quién es el usuario sin ningún lookup en base de datos, mientras que un session id clásico necesita un lookup del lado del servidor en cada request? Explícalo desde lo que realmente contiene cada uno.</span>
+  <span class="q-answer">Un JWT es autocontenido: lleva dentro los claims (quién es el usuario, scopes, caducidad), firmados con una clave que tiene el servidor. Validarlo es comprobar la firma y leer los claims; la firma demuestra que lo emitió el servidor y que nadie lo alteró, así que se confía en la identidad sin consultar ningún almacén. Un session id clásico es lo contrario: un identificador aleatorio y opaco que no significa nada por sí solo; los datos de la sesión viven en el servidor, así que cada petición tiene que buscarlo en el session store. El JWT cambia un lookup por una verificación de firma.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">APIs · Middle</span>
+  <span class="q-text">¿Por qué agregar un nuevo campo opcional a una respuesta JSON se considera backward-compatible (no hace falta subir la versión) mientras que eliminar o renombrar un campo es un cambio breaking? Explícalo desde lo que un cliente bien comportado realmente lee.</span>
+  <span class="q-answer">Un cliente bien comportado (tolerant reader) solo lee los campos que conoce e ignora el resto. Añadir un campo opcional es invisible para los clientes existentes: no lo buscan y los campos que sí leen no cambian, así que nada se rompe. Eliminar o renombrar un campo es lo contrario: el cliente que lo lee ya no lo encuentra o lo encuentra con otro nombre, y su código falla. La compatibilidad hacia atrás se define por si las lecturas que ya hacen los clientes siguen funcionando: los cambios aditivos se pueden publicar sin más; quitar o renombrar exige una nueva versión.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">Diseño de sistemas · Middle</span>
+  <span class="q-text">A menudo se resume CAP como «elige dos de tres: consistencia, disponibilidad y tolerancia a particiones». ¿Por qué ese encuadre es engañoso y qué elección le impone realmente CAP a un sistema distribuido? Explícalo desde qué es una partición de red.</span>
+  <span class="q-answer">Es engañoso porque la tolerancia a particiones no es algo a lo que se pueda renunciar: en cualquier sistema distribuido real las particiones de red (enlaces que se caen entre nodos) van a ocurrir. Lo que dice CAP es qué haces durante una partición: cuando los nodos no pueden comunicarse, eliges entre consistencia (rechazar o bloquear peticiones en el lado que no puede estar seguro de tener datos actuales, perdiendo disponibilidad) y disponibilidad (seguir sirviendo aunque los dos lados devuelvan datos divergentes). La elección real es C o A durante la partición; sin partición no estás obligado a renunciar a ninguna.</span>
+</div>
+
+<h2>Senior — garantías, compromisos y casos límite</h2>
+
+<div class="example-q">
+  <span class="q-label">Bases de datos · Senior</span>
+  <span class="q-text">A una fila caliente le llegan muchos updates concurrentes. ¿Cuándo usas locking pesimista con SELECT ... FOR UPDATE y cuándo optimista con una columna version y retry? ¿Cómo decide el nivel de contención cuál sale más barato?</span>
+  <span class="q-answer">El locking pesimista toma el lock por adelantado y serializa a los escritores: no se pierde trabajo en conflictos, pero los locks bloquean, bajan el throughput, traen riesgo de deadlocks y son caros en transacciones largas. El optimista no bloquea: lee una versión, escribe con la condición de que no haya cambiado y reintenta si hay conflicto; es barato cuando los conflictos son raros y se degrada con mucha contención, porque los reintentos repiten trabajo y pueden caer en livelock. Decide la probabilidad de conflicto: poca contención, sección crítica corta o mayoría de lecturas favorecen el optimista; mucha contención sobre las mismas filas o trabajo caro de repetir, el pesimista. Y si hay efectos irreversibles (un email ya enviado), reintentar a ciegas no es seguro.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">Bases de datos · Senior</span>
+  <span class="q-text">Cuando descargas las lecturas en una réplica asíncrona, ¿por qué mecánicamente un cliente puede no leer su propia escritura recién confirmada? ¿Y qué determina el tamaño de esa ventana de staleness, es decir, cómo surge el replica lag?</span>
+  <span class="q-answer">Una réplica asíncrona aplica el flujo de cambios del primario después del hecho: el primario confirma y responde, luego envía el log de cambios y la réplica lo recibe y lo reproduce. El replica lag es el tiempo entre que el primario aplica un cambio y la réplica lo reproduce; una lectura que cae en la réplica durante esa ventana ve un estado antiguo, así que el cliente puede no ver su propia escritura (los datos no se pierden, aún no se han aplicado). El lag crece con el volumen de escrituras del primario, la latencia y el ancho de banda de red y la velocidad de aplicación de la réplica (replay de un solo hilo, consultas largas que bloquean la aplicación, saturación de recursos). Mitigaciones: leer del primario lo que debe estar fresco, fijar al primario las lecturas de un usuario durante un tiempo tras escribir, o esperar a que la réplica alcance la posición de log de esa escritura.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">APIs · Senior</span>
+  <span class="q-text">Semántica de métodos: GET es safe, PUT y DELETE son idempotentes, POST ninguna de las dos. ¿Cómo dicta eso la política de retries del cliente ante un timeout o un 5xx? ¿Y por qué reintentar a ciegas un POST es peligroso, a diferencia de reintentar un PUT?</span>
+  <span class="q-answer">GET es safe (no cambia estado), así que se puede reintentar libremente. PUT y DELETE son idempotentes: repetir la misma petición deja el mismo estado final, así que tras un timeout se pueden reintentar sin cambiar el resultado (un segundo DELETE puede devolver 404, pero el estado es el mismo). POST no es ni lo uno ni lo otro: tras un timeout el cliente no sabe si la petición original llegó a ejecutarse, y reintentarla puede crear un duplicado. Por tanto: reintentos automáticos con backoff para GET/PUT/DELETE ante timeout o 5xx; para POST, hacerlo idempotente (idempotency key o modelarlo como PUT a un id elegido por el cliente) o tratarlo con cuidado explícito.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">Diseño de sistemas · Senior</span>
+  <span class="q-text">Token bucket frente a leaky bucket para rate limiting: ambos limitan el throughput pero moldean las ráfagas distinto. Mecánicamente, ¿cómo funciona cada uno, por qué el token bucket permite ráfagas controladas mientras el leaky bucket impone un ritmo constante y parejo, y para qué formas de API/tráfico eliges cada uno?</span>
+  <span class="q-answer">Token bucket: los tokens se reponen a ritmo fijo hasta una capacidad máxima; cada petición consume uno y se rechaza o encola si no quedan. Como los tokens sin usar se acumulan, permite ráfagas hasta el tamaño del bucket y limita la media a largo plazo al ritmo de reposición: encaja con clientes con ráfagas naturales, que es el caso de la mayoría de APIs. Leaky bucket: las peticiones entran en una cola que se vacía a ritmo fijo, así que la salida es constante sin importar las ráfagas de entrada, y lo que no cabe se descarta: encaja cuando el downstream necesita un ritmo estable y predecible (proteger una dependencia frágil). Se paga con latencia de cola y sin margen para ráfagas. Se elige según si las ráfagas son deseables (token) o hay que aplanarlas (leaky).</span>
+</div>
+
+<h2>Ver también</h2>
+
+<div class="related-grid">
+  <a class="related-card" href="/es/backend-interview/">
+    <span class="rc-label">Backend</span>
+    <span class="rc-title">Preparación para la entrevista de Backend: temas y estrategia</span>
+  </a>
+  <a class="related-card" href="/es/preguntas-entrevista-qa/">
+    <span class="rc-label">QA · Preguntas</span>
+    <span class="rc-title">14 preguntas de entrevista QA con respuestas</span>
+  </a>
+  <a class="related-card" href="/es/mock-interview/">
+    <span class="rc-label">Entrevista simulada</span>
+    <span class="rc-title">Qué es una entrevista simulada y cómo transcurre</span>
+  </a>
+</div>
+
+<div class="cta-block">
+  <h3>Entrena con el resto de preguntas</h3>
+  <p>En el bot hay muchas más preguntas de Backend para tu nivel. Respondes por escrito o por voz y recibes una evaluación de cada respuesta y un análisis de tus temas débiles al terminar la sesión.</p>
+  <a data-goatcounter-click="tg-src_web_preguntas-backend_es" href="https://t.me/ITInterviewCoach_Bot?start=src_web_preguntas-backend_es" class="btn-primary">▶ Empezar a entrenar</a>
+</div>
+
+</article>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-info">
+    IT Interview Coach<br>
+    Aleksandr Nifontov · Empresario individual · Georgia · NIF 300455148<br>
+    itinterviewcoach@outlook.com · @ITInterviewCoachSupport_bot
+  </div>
+  <div class="footer-links">
+    <a href="/legal/privacy-policy">Política de privacidad</a>
+    <a href="/legal/terms-of-service">Términos de servicio</a>
+    <a href="/legal/public-offer">Oferta pública</a>
+    <a href="/legal/pricing">Precios</a>
+  </div>
+</footer>
+
+</body>
+</html>

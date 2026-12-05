@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Preguntas de entrevista QA (tester) con respuestas: Junior, Middle y Senior | IT Interview Coach</title>
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="description" content="14 preguntas de entrevista QA con respuestas breves, de Junior a Senior: test cases, valores límite, particiones de equivalencia, pirámide de tests, severity y priority, bug reports.">
+<link rel="canonical" href="https://itinterviewcoach.com/es/preguntas-entrevista-qa/">
+<link rel="alternate" hreflang="es" href="https://itinterviewcoach.com/es/preguntas-entrevista-qa/">
+<meta name="robots" content="index, follow">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://itinterviewcoach.com/es/preguntas-entrevista-qa/">
+<meta property="og:title" content="Preguntas de entrevista QA (tester) con respuestas: Junior, Middle y Senior">
+<meta property="og:description" content="14 preguntas de entrevista QA con respuestas breves, de Junior a Senior: test cases, valores límite, particiones de equivalencia, pirámide de tests, severity y priority, bug reports.">
+<meta property="og:image" content="https://itinterviewcoach.com/og-image.png">
+
+<!-- Schema.org Article -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Preguntas de entrevista QA (tester) con respuestas: Junior, Middle y Senior",
+  "description": "14 preguntas de entrevista QA con respuestas breves, de Junior a Senior: test cases, valores límite, particiones de equivalencia, pirámide de tests, severity y priority, bug reports.",
+  "inLanguage": "es",
+  "url": "https://itinterviewcoach.com/es/preguntas-entrevista-qa/",
+  "author": {
+    "@type": "Organization",
+    "name": "IT Interview Coach",
+    "url": "https://itinterviewcoach.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "IT Interview Coach",
+    "url": "https://itinterviewcoach.com"
+  }
+}
+</script>
+<style>
+  :root {
+    --bg: #1d242b;
+    --bg2: #232e38;
+    --bg3: #2a3646;
+    --border: #2e3d4e;
+    --text: #f9fafb;
+    --muted: #8899bb;
+    --accent: #5065b9;
+    --accent2: #afcbfd;
+    --warn: #ff6b35;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Sora', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 48px 48px;
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 48px;
+    background: rgba(10,12,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  .article-hero {
+    position: relative;
+    z-index: 1;
+    padding: 160px 48px 40px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .breadcrumbs {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+
+  .breadcrumbs a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .breadcrumbs a:hover { color: var(--accent2); }
+
+  h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 20px;
+  }
+
+  h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .article-lead {
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 640px;
+    margin-bottom: 8px;
+  }
+
+  article {
+    position: relative;
+    z-index: 1;
+    padding: 40px 48px 80px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  article h2 {
+    font-size: clamp(24px, 3.2vw, 32px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin: 56px 0 20px;
+  }
+
+  article h2::before {
+    content: '// ';
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.7em;
+  }
+
+  article h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 36px 0 14px;
+    letter-spacing: -0.01em;
+  }
+
+  article p {
+    font-size: 15px;
+    color: #c5cede;
+    margin-bottom: 18px;
+    max-width: 720px;
+  }
+
+  article strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  article ul, article ol {
+    margin: 0 0 18px 22px;
+    max-width: 700px;
+  }
+
+  article li {
+    font-size: 15px;
+    color: #c5cede;
+    margin-bottom: 10px;
+  }
+
+  article li::marker {
+    color: var(--accent);
+  }
+
+  .info-block {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    padding: 20px 28px;
+    margin: 28px 0;
+    max-width: 720px;
+  }
+
+  .info-block p {
+    margin-bottom: 0;
+    font-size: 14px;
+  }
+
+  /* TOPIC GRID */
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin: 24px 0;
+    max-width: 720px;
+  }
+
+  .topic-card {
+    background: var(--bg);
+    padding: 22px 24px;
+    transition: background 0.2s;
+  }
+
+  .topic-card:hover { background: var(--bg2); }
+
+  .topic-card h4 {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+    letter-spacing: 0.02em;
+  }
+
+  .topic-card p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 0;
+    line-height: 1.6;
+  }
+
+  .example-q {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 18px 24px;
+    margin: 16px 0;
+    max-width: 720px;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .example-q .q-label {
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 10px;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .example-q .q-hint {
+    display: block;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .example-q .q-hint::before {
+    content: '→ Qué evalúa: ';
+    color: var(--accent2);
+  }
+
+  .cta-block {
+    background: var(--bg3);
+    border: 1px solid var(--accent);
+    padding: 40px;
+    margin: 56px 0 0;
+    max-width: 720px;
+  }
+
+  .cta-block h3 {
+    margin-top: 0;
+    font-size: 22px;
+  }
+
+  .cta-block p {
+    margin-bottom: 24px;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--accent);
+    color: #000;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(80,101,185,0.35); }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 24px;
+    max-width: 720px;
+  }
+
+  .faq-item {
+    background: var(--bg);
+    padding: 24px 28px;
+    transition: background 0.2s;
+  }
+
+  .faq-item:hover { background: var(--bg2); }
+
+  .faq-q {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.01em;
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+
+  .faq-q::before {
+    content: 'Q: ';
+    color: var(--accent);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+
+  .faq-a {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 24px;
+    max-width: 720px;
+  }
+
+  .related-card {
+    background: var(--bg);
+    padding: 24px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .related-card:hover { background: var(--bg3); }
+
+  .related-card .rc-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .related-card .rc-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  footer {
+    position: relative; z-index: 1;
+    border-top: 1px solid var(--border);
+    padding: 40px 48px;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  .footer-info {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 2;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .footer-links a {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--accent); }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .article-hero, article { padding-left: 24px; padding-right: 24px; }
+    footer { padding: 32px 24px; flex-direction: column; }
+    h1 { font-size: 32px; }
+  }
+
+  .example-q .q-answer {
+    display: block;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .example-q .q-answer::before {
+    content: 'Respuesta breve: ';
+    color: var(--accent2);
+    font-weight: 700;
+  }
+  .example-q .q-text { display: block; font-weight: 400; }
+  .example-q .q-answer::before { font-family: var(--mono); font-size: 12px; }
+</style><script data-goatcounter="https://itinterviewcoach.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+
+<nav>
+  <a href="/es/" class="nav-logo">IT_INTERVIEW_COACH</a>
+  <ul class="nav-links">
+    <li><a href="/es/#features">Funciones</a></li>
+    <li><a href="/es/#pricing">Precios</a></li>
+    <li><a href="/es/#faq">FAQ</a></li>
+    <li><a href="/ru/qa-interview/" style="color:var(--muted);font-size:13px;">RU</a></li>
+    <li><a href="/" style="color:var(--muted);font-size:13px;">EN</a></li>
+  </ul>
+</nav>
+
+<div class="article-hero">
+  <div class="breadcrumbs"><a href="/es/">IT Interview Coach</a> / <a href="/es/qa-interview/">Entrevista de QA</a> / Preguntas</div>
+  <h1>Preguntas de entrevista QA <em>con respuestas</em></h1>
+  <p class="article-lead">14 preguntas del banco revisado de IT Interview Coach, de Junior a Senior: test cases, valores límite, particiones de equivalencia, pirámide de tests, severity y priority y bug reports. Cada una con una respuesta breve que recoge lo que el entrevistador espera oír.</p>
+  <p style="margin-top:24px"><a data-goatcounter-click="tg-src_web_preguntas-qa_es-top" href="https://t.me/ITInterviewCoach_Bot?start=src_web_preguntas-qa_es" class="btn-primary" style="margin-right:14px">▶ Practicar gratis en Telegram</a><span style="display:inline-block;margin-top:8px;color:var(--muted);font-size:14px">Primera sesión sin pago</span></p>
+</div>
+
+<article>
+
+<h2>Cómo usar estas preguntas</h2>
+
+<p>Antes de leer la respuesta, contesta en voz alta como en una entrevista real: en uno o dos minutos y con tus propias palabras. Después compara: las respuestas breves recogen los puntos que el entrevistador suele esperar, no un texto para memorizar. Si en una pregunta te faltan dos o más de esos puntos, ese tema merece repaso.</p>
+
+<h2>Junior — conceptos básicos</h2>
+
+<div class="example-q">
+  <span class="q-label">Diseño de pruebas · Junior</span>
+  <span class="q-text">¿Qué es un test case? ¿Qué contiene como mínimo y para qué sirve?</span>
+  <span class="q-answer">Un test case es una comprobación documentada de una cosa concreta: como mínimo tiene los pasos a realizar y el resultado esperado con el que comparar el resultado real, para poder decidir si pasa o falla. Sirve para verificar de forma repetible que un comportamiento concreto funciona como se espera.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">Diseño de pruebas · Junior</span>
+  <span class="q-text">¿Qué es el exploratory testing? ¿En qué se diferencia de correr test cases escritos de antemano?</span>
+  <span class="q-answer">En el exploratory testing el tester investiga el producto y diseña las pruebas sobre la marcha mientras aprende cómo se comporta, en lugar de ejecutar test cases escritos de antemano. No hay un guion fijo: lo que observas guía lo siguiente que pruebas. Aun así es una investigación con objetivo, no hacer clics al azar.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">Diseño de pruebas · Junior</span>
+  <span class="q-text">¿Qué es el risk-based testing? ¿Cuál es su idea básica?</span>
+  <span class="q-answer">Risk-based testing significa no probarlo todo por igual: dedicar más esfuerzo de pruebas a las áreas de mayor riesgo, donde un fallo sería más grave o más probable, y menos a las de bajo riesgo. La idea es gastar el tiempo limitado de pruebas donde más importa.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">Proceso de QA · Junior</span>
+  <span class="q-text">¿Qué son los acceptance criteria (criterios de aceptación) de una user story?</span>
+  <span class="q-answer">Son las condiciones que una user story debe cumplir para considerarse terminada. Describen de forma concreta qué debe hacer la funcionalidad, para que el equipo pueda acordar que está completa y QA sepa qué probar. Convierten una historia corta en expectativas verificables.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">Proceso de QA · Junior</span>
+  <span class="q-text">¿Por qué un bug report necesita pasos para reproducir el problema?</span>
+  <span class="q-answer">Los pasos para reproducir permiten al desarrollador provocar el bug por sí mismo y verlo ocurrir. Sin ellos no puede recrear el problema de forma fiable ni confirmar que el fix funciona, y tiene que volver a preguntar cómo reproducirlo, así que el bug se queda parado.</span>
+</div>
+
+<h2>Middle — cómo funciona por dentro y qué elegir</h2>
+
+<div class="example-q">
+  <span class="q-label">Diseño de pruebas · Middle</span>
+  <span class="q-text">El campo acepta un entero de 1 a 100 inclusive. Por análisis de valores límite, ¿qué valores exactos revisas en cada frontera y por qué esos y no los del medio del rango?</span>
+  <span class="q-answer">El análisis de valores límite se centra en los bordes del rango válido porque ahí se concentran los defectos. El conjunto estándar por frontera son tres valores: el límite, uno justo dentro y uno justo fuera. Para 1–100 inclusive: 0, 1 y 2 en el borde inferior, y 99, 100 y 101 en el superior (la variante de dos valores usa solo el límite y el valor al otro lado). Los valores del medio no forman parte del análisis porque comparten la misma lógica que ya cubre un representante de la partición de equivalencia. Hay que fijarse en si el límite es inclusivo o exclusivo.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">Diseño de pruebas · Middle</span>
+  <span class="q-text">El campo «cantidad» acepta enteros de 1 a 999 y debe rechazar todo lo demás. Aplica particiones de equivalencia: ¿en qué clases —válidas e inválidas— divides la entrada y qué valor tomas como representante de cada una?</span>
+  <span class="q-answer">Una clase válida (1–999) y las clases inválidas alrededor: por debajo del rango (≤ 0, por ejemplo 0 y negativos), por encima (≥ 1000), y como clases inválidas aparte los no enteros y los valores no numéricos o vacíos. Se toma un representante de cada clase, porque la técnica asume que todos los valores de una clase siguen la misma lógica, así que uno basta para cubrirla. El resultado es un conjunto pequeño: un valor válido más uno por clase inválida. Los valores exactos de los bordes se añaden aparte con el análisis de valores límite.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">Proceso de QA · Middle</span>
+  <span class="q-text">Explica la diferencia entre severity y priority en la clasificación de defectos. ¿Qué mide cada eje, quién suele ser su dueño y por qué un mismo bug puede ser alto en un eje y bajo en el otro?</span>
+  <span class="q-answer">Severity es el impacto técnico del defecto si ocurre: pérdida de datos, caída, funcionalidad rota, defecto cosmético. Priority es la urgencia de negocio por arreglarlo: cuándo, en relación con el resto del trabajo. Son ejes independientes: un bug puede tener severidad alta y prioridad baja (pérdida de datos solo en un navegador antiguo que casi nadie usa) o severidad baja y prioridad alta (una errata en la página de precios). Normalmente QA o ingeniería fija la severidad según el impacto objetivo, y el PM o negocio fija la prioridad según el contexto.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">Diseño de pruebas · Middle</span>
+  <span class="q-text">La pirámide manda muchos unit, menos integration y muy pocos e2e. Explica por qué la forma es justo esa: ¿qué propiedades de las capas de abajo las hacen una base ancha y no al revés?</span>
+  <span class="q-answer">Las capas de abajo son más rápidas (sin I/O ni red reales), más baratas de escribir y ejecutar, más deterministas, y localizan el fallo en un trozo pequeño de código: se pueden tener muchas y dan feedback rápido y preciso. Las de arriba son lentas, caras e inestables (alcance amplio, I/O real, tiempos asíncronos) y localizan mal: unas pocas compensan por el realismo, muchas harían la suite lenta y frágil. Una base ancha maximiza los defectos detectados por unidad de tiempo; la forma invertida da un feedback lento, frágil y difícil de depurar.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">Proceso de QA · Middle</span>
+  <span class="q-text">El desarrollador escribe «no se reproduce» y te devuelve el bug. El bug es real, tú lo viste. ¿Qué haces para moverlo y qué información o pasos aportas para cerrar la brecha?</span>
+  <span class="q-answer">No discutir, sino reducir la incertidumbre. Volver a verificarlo y capturar una reproducción limpia y exacta: pasos precisos desde un estado conocido, build, entorno y configuración exactos, la cuenta y los datos usados, y una grabación de pantalla o logs. Comparar entornos: el desarrollador puede estar en otro build, con otros datos, navegador, sistema o configuración, o el problema depende del estado o del timing; anotar las condiciones y la frecuencia. Aportar la pieza que falta (datos concretos, vídeo, salida de red o consola), decir explícitamente si es intermitente y con qué frecuencia, y ofrecer reproducirlo juntos en el mismo entorno.</span>
+</div>
+
+<h2>Senior — garantías, compromisos y casos límite</h2>
+
+<div class="example-q">
+  <span class="q-label">Diseño de pruebas · Senior</span>
+  <span class="q-text">Cuando un mismo comportamiento se puede probar con un unit test o con uno de integración, ¿por qué señales decides bajarlo en la pirámide o subirlo a la capa de integración? ¿Qué pagas por cada elección en confianza y mantenimiento?</span>
+  <span class="q-answer">Los unit tests son rápidos y aíslan la lógica, pero verifican el comportamiento solo contra colaboradores mockeados: pueden seguir en verde mientras la integración real está rota. Los tests de integración ejercitan el cableado real (serialización, consultas a la BD, contratos) a cambio de velocidad y preparación. La señal que decide es dónde vive realmente el riesgo: la lógica pura de ramas y de negocio va en unit; el comportamiento que solo surge de cómo interactúan los componentes (SQL, transacciones, fronteras de serialización) va en integración. Duplicar la misma aserción en ambas capas aporta poco y duplica el mantenimiento.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">Diseño de pruebas · Senior</span>
+  <span class="q-text">Los tests e2e están en la cima de la pirámide justamente porque son los más lentos y los más inestables. Explícame la mecánica: ¿por qué esas dos propiedades vienen juntas? ¿Qué en la capa e2e hace que un test sea a la vez lento y no determinista?</span>
+  <span class="q-answer">Un test e2e recorre todo el stack atravesando fronteras de procesos y de red, así que cada test paga latencia real de I/O, arranque y renderizado (lentitud) y depende de tiempos asíncronos que no controla del todo. La falta de determinismo viene de esa misma amplitud: estado mutable compartido entre ejecuciones, condiciones de carrera entre UI y backend, jitter de red, esperas asíncronas resueltas con sleeps o esperas implícitas, y acoplamiento al entorno (datos, reloj, terceros). Cuantos más componentes reales abarca un test, más fuentes independientes de fallo y de timing hereda: la amplitud provoca a la vez el coste y la inestabilidad.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">Proceso de QA · Senior</span>
+  <span class="q-text">Un PM quiere salir ya y arreglar después un problema de calidad conocido. A veces oponerse es lo correcto y a veces diferir de verdad es la mejor decisión de negocio. ¿Cómo decides cuál y cómo encuadras el riesgo de calidad para que el PM lo pueda pesar en vez de descartarlo como que QA es delicado?</span>
+  <span class="q-answer">La decisión no es de QA en solitario: es un trade-off de riesgo de negocio. Pero QA es responsable de que el riesgo sea legible: traducir el defecto técnico a términos de negocio (a quién afecta, a cuántos, si es reversible, alcance, exposición reputacional, financiera o regulatoria, si se detectaría al fallar, coste de arreglarlo ahora frente a después). Oponerse con fuerza cuando el riesgo es irreversible, silencioso, de seguridad o cumplimiento, o mucho mayor de lo que cree el PM; aceptar diferirlo cuando el impacto es acotado y recuperable, hay mitigaciones (feature flag, rollback, monitorización) y el valor de salir es real. Encuadrarlo como «este es el riesgo, este su coste y esto lo reduce», no como «bloquear o ceder».</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">Diseño de pruebas · Senior</span>
+  <span class="q-text">¿Cómo decides qué tan fino dividir las clases de equivalencia? ¿Qué señales te dicen que una clase hay que partirla en sub-clases, y dónde ya es trabajo de más?</span>
+  <span class="q-answer">Las particiones de equivalencia asumen que el sistema se comporta igual con todos los valores de una clase (misma lógica); la granularidad depende de si eso es cierto. Particiones gruesas minimizan el número de tests, pero arriesgan juntar valores que pasan por lógica distinta, una falsa equivalencia por la que se escapan defectos. Particiones demasiado finas inflan la suite con casos redundantes y bajan el retorno. Señales concretas para dividir una clase: reglas de negocio distintas, tratamiento distinto aguas abajo, ramas condicionales en la especificación o un historial de defectos en ese rango.</span>
+</div>
+
+<h2>Ver también</h2>
+
+<div class="related-grid">
+  <a class="related-card" href="/es/qa-interview/">
+    <span class="rc-label">QA</span>
+    <span class="rc-title">Preparación para la entrevista de QA: temas y estrategia</span>
+  </a>
+  <a class="related-card" href="/es/preguntas-entrevista-data-scientist/">
+    <span class="rc-label">Data Science · Preguntas</span>
+    <span class="rc-title">14 preguntas de entrevista Data Scientist con respuestas</span>
+  </a>
+  <a class="related-card" href="/es/mock-interview/">
+    <span class="rc-label">Entrevista simulada</span>
+    <span class="rc-title">Qué es una entrevista simulada y cómo transcurre</span>
+  </a>
+</div>
+
+<div class="cta-block">
+  <h3>Entrena con el resto de preguntas</h3>
+  <p>En el bot hay muchas más preguntas de QA para tu nivel. Respondes por escrito o por voz y recibes una evaluación de cada respuesta y un análisis de tus temas débiles al terminar la sesión.</p>
+  <a data-goatcounter-click="tg-src_web_preguntas-qa_es" href="https://t.me/ITInterviewCoach_Bot?start=src_web_preguntas-qa_es" class="btn-primary">▶ Empezar a entrenar</a>
+</div>
+
+</article>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-info">
+    IT Interview Coach<br>
+    Aleksandr Nifontov · Empresario individual · Georgia · NIF 300455148<br>
+    itinterviewcoach@outlook.com · @ITInterviewCoachSupport_bot
+  </div>
+  <div class="footer-links">
+    <a href="/legal/privacy-policy">Política de privacidad</a>
+    <a href="/legal/terms-of-service">Términos de servicio</a>
+    <a href="/legal/public-offer">Oferta pública</a>
+    <a href="/legal/pricing">Precios</a>
+  </div>
+</footer>
+
+</body>
+</html>

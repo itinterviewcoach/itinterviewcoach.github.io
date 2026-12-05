@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Preguntas de entrevista DevOps con respuestas: Junior, Middle y Senior | IT Interview Coach</title>
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="description" content="14 preguntas de entrevista DevOps con respuestas breves, de Junior a Senior: CI/CD, Docker, Kubernetes, Terraform, Linux y observabilidad. Lo que el entrevistador espera oír en cada una.">
+<link rel="canonical" href="https://itinterviewcoach.com/es/preguntas-entrevista-devops/">
+<link rel="alternate" hreflang="es" href="https://itinterviewcoach.com/es/preguntas-entrevista-devops/">
+<meta name="robots" content="index, follow">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://itinterviewcoach.com/es/preguntas-entrevista-devops/">
+<meta property="og:title" content="Preguntas de entrevista DevOps con respuestas: Junior, Middle y Senior">
+<meta property="og:description" content="14 preguntas de entrevista DevOps con respuestas breves, de Junior a Senior: CI/CD, Docker, Kubernetes, Terraform, Linux y observabilidad. Lo que el entrevistador espera oír en cada una.">
+<meta property="og:image" content="https://itinterviewcoach.com/og-image.png">
+
+<!-- Schema.org Article -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Preguntas de entrevista DevOps con respuestas: Junior, Middle y Senior",
+  "description": "14 preguntas de entrevista DevOps con respuestas breves, de Junior a Senior: CI/CD, Docker, Kubernetes, Terraform, Linux y observabilidad. Lo que el entrevistador espera oír en cada una.",
+  "inLanguage": "es",
+  "url": "https://itinterviewcoach.com/es/preguntas-entrevista-devops/",
+  "author": {
+    "@type": "Organization",
+    "name": "IT Interview Coach",
+    "url": "https://itinterviewcoach.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "IT Interview Coach",
+    "url": "https://itinterviewcoach.com"
+  }
+}
+</script>
+<style>
+  :root {
+    --bg: #1d242b;
+    --bg2: #232e38;
+    --bg3: #2a3646;
+    --border: #2e3d4e;
+    --text: #f9fafb;
+    --muted: #8899bb;
+    --accent: #5065b9;
+    --accent2: #afcbfd;
+    --warn: #ff6b35;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Sora', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 48px 48px;
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 48px;
+    background: rgba(10,12,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  .article-hero {
+    position: relative;
+    z-index: 1;
+    padding: 160px 48px 40px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .breadcrumbs {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+
+  .breadcrumbs a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .breadcrumbs a:hover { color: var(--accent2); }
+
+  h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 20px;
+  }
+
+  h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .article-lead {
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 640px;
+    margin-bottom: 8px;
+  }
+
+  article {
+    position: relative;
+    z-index: 1;
+    padding: 40px 48px 80px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  article h2 {
+    font-size: clamp(24px, 3.2vw, 32px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin: 56px 0 20px;
+  }
+
+  article h2::before {
+    content: '// ';
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.7em;
+  }
+
+  article h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 36px 0 14px;
+    letter-spacing: -0.01em;
+  }
+
+  article p {
+    font-size: 15px;
+    color: #c5cede;
+    margin-bottom: 18px;
+    max-width: 720px;
+  }
+
+  article strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  article ul, article ol {
+    margin: 0 0 18px 22px;
+    max-width: 700px;
+  }
+
+  article li {
+    font-size: 15px;
+    color: #c5cede;
+    margin-bottom: 10px;
+  }
+
+  article li::marker {
+    color: var(--accent);
+  }
+
+  .info-block {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    padding: 20px 28px;
+    margin: 28px 0;
+    max-width: 720px;
+  }
+
+  .info-block p {
+    margin-bottom: 0;
+    font-size: 14px;
+  }
+
+  /* TOPIC GRID */
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin: 24px 0;
+    max-width: 720px;
+  }
+
+  .topic-card {
+    background: var(--bg);
+    padding: 22px 24px;
+    transition: background 0.2s;
+  }
+
+  .topic-card:hover { background: var(--bg2); }
+
+  .topic-card h4 {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+    letter-spacing: 0.02em;
+  }
+
+  .topic-card p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 0;
+    line-height: 1.6;
+  }
+
+  .example-q {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 18px 24px;
+    margin: 16px 0;
+    max-width: 720px;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .example-q .q-label {
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 10px;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .example-q .q-hint {
+    display: block;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .example-q .q-hint::before {
+    content: '→ Qué evalúa: ';
+    color: var(--accent2);
+  }
+
+  .cta-block {
+    background: var(--bg3);
+    border: 1px solid var(--accent);
+    padding: 40px;
+    margin: 56px 0 0;
+    max-width: 720px;
+  }
+
+  .cta-block h3 {
+    margin-top: 0;
+    font-size: 22px;
+  }
+
+  .cta-block p {
+    margin-bottom: 24px;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--accent);
+    color: #000;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(80,101,185,0.35); }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 24px;
+    max-width: 720px;
+  }
+
+  .faq-item {
+    background: var(--bg);
+    padding: 24px 28px;
+    transition: background 0.2s;
+  }
+
+  .faq-item:hover { background: var(--bg2); }
+
+  .faq-q {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.01em;
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+
+  .faq-q::before {
+    content: 'Q: ';
+    color: var(--accent);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+
+  .faq-a {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 24px;
+    max-width: 720px;
+  }
+
+  .related-card {
+    background: var(--bg);
+    padding: 24px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .related-card:hover { background: var(--bg3); }
+
+  .related-card .rc-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .related-card .rc-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  footer {
+    position: relative; z-index: 1;
+    border-top: 1px solid var(--border);
+    padding: 40px 48px;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  .footer-info {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 2;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .footer-links a {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--accent); }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .article-hero, article { padding-left: 24px; padding-right: 24px; }
+    footer { padding: 32px 24px; flex-direction: column; }
+    h1 { font-size: 32px; }
+  }
+
+  .example-q .q-answer {
+    display: block;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .example-q .q-answer::before {
+    content: 'Respuesta breve: ';
+    color: var(--accent2);
+    font-weight: 700;
+  }
+  .example-q .q-text { display: block; font-weight: 400; }
+  .example-q .q-answer::before { font-family: var(--mono); font-size: 12px; }
+</style><script data-goatcounter="https://itinterviewcoach.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+
+<nav>
+  <a href="/es/" class="nav-logo">IT_INTERVIEW_COACH</a>
+  <ul class="nav-links">
+    <li><a href="/es/#features">Funciones</a></li>
+    <li><a href="/es/#pricing">Precios</a></li>
+    <li><a href="/es/#faq">FAQ</a></li>
+    <li><a href="/ru/devops-interview/" style="color:var(--muted);font-size:13px;">RU</a></li>
+    <li><a href="/" style="color:var(--muted);font-size:13px;">EN</a></li>
+  </ul>
+</nav>
+
+<div class="article-hero">
+  <div class="breadcrumbs"><a href="/es/">IT Interview Coach</a> / <a href="/es/devops-interview/">Entrevista de DevOps</a> / Preguntas</div>
+  <h1>Preguntas de entrevista DevOps <em>con respuestas</em></h1>
+  <p class="article-lead">14 preguntas del banco revisado de IT Interview Coach, de Junior a Senior: CI/CD, Docker, Kubernetes, Terraform, Linux y observabilidad. Cada una con una respuesta breve que recoge lo que el entrevistador espera oír.</p>
+  <p style="margin-top:24px"><a data-goatcounter-click="tg-src_web_preguntas-devops_es-top" href="https://t.me/ITInterviewCoach_Bot?start=src_web_preguntas-devops_es" class="btn-primary" style="margin-right:14px">▶ Practicar gratis en Telegram</a><span style="display:inline-block;margin-top:8px;color:var(--muted);font-size:14px">Primera sesión sin pago</span></p>
+</div>
+
+<article>
+
+<h2>Cómo usar estas preguntas</h2>
+
+<p>Antes de leer la respuesta, contesta en voz alta como en una entrevista real: en uno o dos minutos y con tus propias palabras. Después compara: las respuestas breves recogen los puntos que el entrevistador suele esperar, no un texto para memorizar. Si en una pregunta te faltan dos o más de esos puntos, ese tema merece repaso.</p>
+
+<h2>Junior — conceptos básicos</h2>
+
+<div class="example-q">
+  <span class="q-label">CI/CD · Junior</span>
+  <span class="q-text">¿Qué es un pipeline de CI y qué hace normalmente cada vez que alguien sube un commit?</span>
+  <span class="q-answer">Es una secuencia de pasos automatizados que el sistema de CI ejecuta sobre el repositorio ante un disparador, normalmente un push o un pull/merge request. Lo habitual: descargar el código, instalar dependencias, compilar, pasar linters y tests y, a veces, construir un artefacto o una imagen. El objetivo es detectar código roto pronto y someter cada commit a la misma comprobación repetible, en lugar de depender de que cada desarrollador lo ejecute en local.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">Kubernetes · Junior</span>
+  <span class="q-text">¿Qué es un Pod en Kubernetes y qué es un Deployment? ¿Cómo se relacionan entre sí?</span>
+  <span class="q-answer">Un Pod es la unidad mínima desplegable: uno o varios contenedores que se programan juntos en un nodo y comparten red, IP y, opcionalmente, volúmenes. Los Pods son desechables: si uno muere, no se repara, se sustituye. Un Deployment es un controlador que, a través de un ReplicaSet, mantiene el número deseado de Pods idénticos según una plantilla, reemplaza los que fallan y despliega los cambios de forma gradual. Por eso se gestionan Deployments, no Pods sueltos.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">Terraform · Junior</span>
+  <span class="q-text">¿Qué es el state de Terraform y para qué lo necesita Terraform?</span>
+  <span class="q-answer">El state es el archivo donde Terraform guarda la correspondencia entre los recursos de tu configuración y los objetos reales del proveedor, con sus IDs y atributos. Terraform trabaja comparando tres cosas: la configuración (lo que quieres), el state (lo que creó la última vez) y la realidad (lo que informa el proveedor). Sin state no sabría qué objeto de la nube corresponde a cada bloque, así que no podría calcular un diff en plan/apply y acabaría recreándolo todo.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">Linux · Junior</span>
+  <span class="q-text">¿Qué es una señal en Linux y en qué se diferencian SIGTERM y SIGKILL?</span>
+  <span class="q-answer">Una señal es una notificación asíncrona que el kernel entrega a un proceso, normalmente para pedirle que termine, recargue la configuración o se pause. SIGTERM (15) es una petición de terminar que el proceso puede capturar: acaba lo que está haciendo, vacía buffers, cierra conexiones y sale por sí mismo. SIGKILL (9) no se puede capturar, bloquear ni ignorar: el kernel elimina el proceso de inmediato y no se ejecuta ningún código de limpieza. Otras habituales: SIGHUP (a menudo, recargar configuración) y SIGINT (lo que envía Ctrl+C).</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">Observabilidad · Junior</span>
+  <span class="q-text">¿Qué es un error budget y cómo se deriva de un SLO?</span>
+  <span class="q-answer">El error budget es la cantidad de fallos que permite el SLO: 100% menos el objetivo, aplicado a la ventana del SLO. Un SLO de disponibilidad del 99,9% en 30 días permite que falle el 0,1% de las peticiones, unos 43 minutos de caída total al mes; con 99,95% quedan unos 22. Convierte la fiabilidad en un margen explícito que se gasta: con presupuesto de sobra se puede desplegar más rápido y asumir riesgos; agotado, se congelan los cambios arriesgados y el esfuerzo va a fiabilidad.</span>
+</div>
+
+<h2>Middle — cómo funciona por dentro y qué elegir</h2>
+
+<div class="example-q">
+  <span class="q-label">Docker · Middle</span>
+  <span class="q-text">Explica cómo funciona la caché de capas de Docker y por qué un Dockerfile reconstruye todo cuando cambias una línea del código fuente.</span>
+  <span class="q-answer">Cada instrucción crea una capa, y la caché se reutiliza si coincide su clave: la capa padre más la propia instrucción y, en COPY/ADD, el checksum de los archivos copiados. La cadena es ordenada: en cuanto una capa falla la caché, todas las siguientes se reconstruyen. El error clásico es copiar todo el código antes de instalar dependencias, así que cualquier cambio en el código relanza la instalación. La solución: copiar solo los manifiestos de dependencias, instalar y después copiar el código. Otras causas de fallos de caché: un ARG o ENV que cambia al principio del archivo, un .dockerignore incompleto (.git, logs) o una imagen base con un tag móvil. En runners efímeros no hay caché local: hay que importarla del registry (cache-from/cache-to de BuildKit).</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">Kubernetes · Middle</span>
+  <span class="q-text">Explica cómo se aplican realmente los requests y limits, y cómo se determina y se usa la clase QoS de un pod.</span>
+  <span class="q-answer">El request es un contrato de planificación: el scheduler suma los requests de cada nodo y coloca el pod solo donde cabe, sin mirar el uso real; además fija el peso de CPU cuando hay contención. El limit es un tope que aplica el kernel con cgroups, y ahí CPU y memoria se comportan distinto: al superar el límite de CPU el contenedor sufre throttling (se ralentiza, no muere); al superar el de memoria, el OOM killer lo mata (OOMKilled). La clase QoS se deriva, no se declara: Guaranteed si requests = limits de CPU y memoria en todos los contenedores, BestEffort si no hay ninguno, Burstable en el resto. Se usa para el orden de desalojo bajo presión del nodo: primero BestEffort, después Burstable por encima de sus requests y Guaranteed al final.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">Linux · Middle</span>
+  <span class="q-text">Explica qué cuenta realmente el load average en Linux y por qué una máquina puede estar en load 40 y ir bien, o en load 2 e ir fatal.</span>
+  <span class="q-answer">Es una media con decaimiento de las tareas en la cola de ejecución más, en Linux, las que están en sueño ininterrumpible (normalmente esperando disco o almacenamiento en red). Por eso mezcla CPU e I/O en un solo número, llega con retraso (medias de 1, 5 y 15 minutos) y es un recuento absoluto, no relativo al número de núcleos. Load 40 en una máquina de 64 núcleos, o con 40 procesos bloqueados en un almacenamiento de red lento mientras la CPU está ociosa, puede ser normal. Load 2 en dos núcleos ya es saturación, y dentro de un contenedor el número suele describir todo el nodo, no tu carga limitada por throttling. Mejor mirar el uso por núcleo, PSI (pressure stall information), la latencia de I/O por dispositivo y los contadores de throttling del cgroup.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">Observabilidad · Middle</span>
+  <span class="q-text">¿Alertar sobre síntomas o sobre causas? Compara los dos enfoques y explica dónde corresponde cada uno.</span>
+  <span class="q-answer">Las alertas por síntomas se disparan con lo que vive el usuario: tasa de errores, latencia, consumo del error budget. Cubren fallos imprevistos y tienen una severidad natural, pero no dicen qué está roto. Las alertas por causas (disco al 85%, certificado a punto de caducar, réplica con retraso) son precisas y tempranas, pero las causas posibles son infinitas y paginar por cada una genera alert fatigue. Regla práctica: paginar por síntomas, abrir tickets por causas. Excepción: unas pocas causas con poco margen e impacto seguro (un certificado que caduca en 24 horas, un disco que se llena en una hora) sí merecen página. Cada alerta debe enlazar a un runbook y a un dashboard.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">CI/CD · Middle</span>
+  <span class="q-text">¿Por qué un cambio de esquema en la base de datos rompe los despliegues canary y rolling, y cuál es la forma estándar de evitarlo?</span>
+  <span class="q-answer">Canary y rolling ejecutan a propósito dos versiones de la aplicación contra la misma base de datos, así que cualquier cambio de esquema tiene que entenderlo también la versión anterior. Borrar o renombrar una columna, endurecer una restricción o cambiar un tipo rompe a la versión que no lo espera, y el rollback lo empeora porque el esquema ya avanzó. La forma estándar es expand-and-contract en releases separados: añadir la columna nueva como nullable, escribir en ambas, hacer backfill por lotes, cambiar las lecturas y, solo cuando ninguna versión en marcha usa la antigua, eliminarla. Las migraciones van en su propio paso del pipeline, no al arrancar la aplicación, y el DDL largo debe ser no bloqueante.</span>
+</div>
+
+<h2>Senior — garantías, compromisos y casos límite</h2>
+
+<div class="example-q">
+  <span class="q-label">CI/CD · Senior</span>
+  <span class="q-text">Explica con precisión qué hace que un rollback sea seguro o inseguro. ¿Qué categorías de cambio no se pueden revertir y cómo haces reversible cada una?</span>
+  <span class="q-answer">Un rollback es seguro si, al volver al artefacto anterior, todo el estado persistente o compartido que tocó la versión nueva sigue siendo legible por la anterior, y cada efecto externo es idempotente o está deshecho. Categorías peligrosas y cómo hacerlas reversibles: formato de datos (expand/contract); operaciones destructivas de esquema (siempre en un release propio, pasado el horizonte de rollback); efectos externos como emails, pagos o mensajes publicados (no se deshacen, se compensan: claves de idempotencia, outbox, esquemas de mensajes compatibles); cachés e índices (claves y alias versionados); configuración acoplada al release (cambios aditivos que la versión anterior tolere); protocolos entre servicios (el lector soporta ambos formatos antes de que el escritor emita el nuevo). Y se prueba: CI ejecuta la versión N-1 contra datos producidos por la N, y cada release declara si es rollback-safe.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">Kubernetes · Senior</span>
+  <span class="q-text">¿Pondrías límites de CPU a servicios sensibles a la latencia? Argumenta ambas posturas y di qué harías en su lugar si los quitas.</span>
+  <span class="q-answer">En contra: el límite de CPU se aplica como cuota por periodo, y al agotarla el contenedor queda parado hasta el siguiente periodo; son decenas de milisegundos de parada que disparan la latencia de cola aunque la CPU media parezca baja. A favor: sin límites, un bucle o un pool de hilos desbocado deja sin CPU al resto del nodo, y el comportamiento depende de los vecinos. La postura habitual: requests precisos y generosos como mecanismo real de capacidad, y sin límite de CPU (o uno muy alto, solo contra casos patológicos) en servicios sensibles a la latencia. Para compensar: runtime consciente de su asignación (hilos y GC según el request, no según las CPU del host), un node pool propio, priority classes y alertas sobre la métrica de throttling. La memoria es otra historia: el límite sí se pone, e idealmente request = limit.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">Terraform · Senior</span>
+  <span class="q-text">Explica con precisión qué garantiza y qué no garantiza un plan. ¿Qué puede cambiar entre el plan y el apply y qué implica eso para cómo debe usar los planes un pipeline?</span>
+  <span class="q-answer">Un plan es una propuesta calculada en un momento dado a partir de la configuración, el state (refrescado contra la realidad) y la lógica del proveedor. Si se guarda y se aplica, Terraform ejecuta exactamente esas operaciones y se niega a continuar si el state ha cambiado desde entonces. No garantiza que la realidad no cambie entre plan y apply (cambios manuales, otro pipeline), ni los valores known-after-apply, ni lo que rechazará la API (cuotas, capacidad, consistencia eventual); además, el apply no es atómico. Implicaciones para el pipeline: el plan en el pull request como artefacto revisable, policy checks sobre el plan en formato máquina, aplicar el plan guardado en lugar de volver a planificar, poco tiempo entre plan y apply con applies serializados por locking, y un plan de verificación posterior que debe salir vacío.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">Observabilidad · Senior</span>
+  <span class="q-text">Explica la diferencia entre logs, métricas, trazas y eventos estructurados como modelos de datos. ¿Qué pregunta responde bien cada uno y dónde los usan mal los equipos?</span>
+  <span class="q-answer">Una métrica es un número agregado por dimensiones: barata y rápida para «cuánto, con qué frecuencia, ¿es peor que de costumbre?», ideal para alertas y SLO, pero la agregación es irreversible. Un log registra un suceso concreto con detalle: explica qué pasó, pero es caro a gran volumen y agrega mal. Una traza es el árbol causal de spans de una petición entre servicios: responde «dónde se fue el tiempo», aunque suele estar muestreada. Un evento estructurado (wide event) es un registro por unidad de trabajo con todas sus dimensiones: sirve para preguntas abiertas de alta cardinalidad. Malos usos típicos: construir alertas contando líneas de log, meter IDs de usuario en labels de métricas, tratar trazas muestreadas como registro completo y no correlacionar las señales con un trace id. Regla: métricas para detectar, trazas para localizar, logs y eventos para explicar.</span>
+</div>
+
+<h2>Ver también</h2>
+
+<div class="related-grid">
+  <a class="related-card" href="/es/devops-interview/">
+    <span class="rc-label">DevOps</span>
+    <span class="rc-title">Preparación para la entrevista de DevOps: temas y estrategia</span>
+  </a>
+  <a class="related-card" href="/es/preguntas-entrevista-backend/">
+    <span class="rc-label">Backend · Preguntas</span>
+    <span class="rc-title">14 preguntas de entrevista Backend con respuestas</span>
+  </a>
+  <a class="related-card" href="/es/mock-interview/">
+    <span class="rc-label">Entrevista simulada</span>
+    <span class="rc-title">Qué es una entrevista simulada y cómo transcurre</span>
+  </a>
+</div>
+
+<div class="cta-block">
+  <h3>Entrena con el resto de preguntas</h3>
+  <p>En el bot hay muchas más preguntas de DevOps para tu nivel. Respondes por escrito o por voz y recibes una evaluación de cada respuesta y un análisis de tus temas débiles al terminar la sesión.</p>
+  <a data-goatcounter-click="tg-src_web_preguntas-devops_es" href="https://t.me/ITInterviewCoach_Bot?start=src_web_preguntas-devops_es" class="btn-primary">▶ Empezar a entrenar</a>
+</div>
+
+</article>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-info">
+    IT Interview Coach<br>
+    Aleksandr Nifontov · Empresario individual · Georgia · NIF 300455148<br>
+    itinterviewcoach@outlook.com · @ITInterviewCoachSupport_bot
+  </div>
+  <div class="footer-links">
+    <a href="/legal/privacy-policy">Política de privacidad</a>
+    <a href="/legal/terms-of-service">Términos de servicio</a>
+    <a href="/legal/public-offer">Oferta pública</a>
+    <a href="/legal/pricing">Precios</a>
+  </div>
+</footer>
+
+</body>
+</html>
