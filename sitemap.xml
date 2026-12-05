@@ -173,6 +173,31 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://itinterviewcoach.com/es/preguntas-entrevista-devops/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://itinterviewcoach.com/es/preguntas-entrevista-backend/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://itinterviewcoach.com/es/preguntas-entrevista-qa/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://itinterviewcoach.com/es/preguntas-entrevista-data-scientist/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://itinterviewcoach.com/es/preguntas-entrevista-sql/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://itinterviewcoach.com/ru/data-analyst-interview/</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://itinterviewcoach.com/ru/data-analyst-interview/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://itinterviewcoach.com/es/data-analyst-interview/"/>

@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Preguntas de entrevista SQL con respuestas: Junior, Middle y Senior | IT Interview Coach</title>
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="description" content="14 preguntas de entrevista SQL para analistas con respuestas breves, de Junior a Senior: WHERE y HAVING, COUNT, window functions, joins y fan-out, EXPLAIN ANALYZE, CTE y almacenes columnares.">
+<link rel="canonical" href="https://itinterviewcoach.com/es/preguntas-entrevista-sql/">
+<link rel="alternate" hreflang="es" href="https://itinterviewcoach.com/es/preguntas-entrevista-sql/">
+<meta name="robots" content="index, follow">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://itinterviewcoach.com/es/preguntas-entrevista-sql/">
+<meta property="og:title" content="Preguntas de entrevista SQL con respuestas: Junior, Middle y Senior">
+<meta property="og:description" content="14 preguntas de entrevista SQL para analistas con respuestas breves, de Junior a Senior: WHERE y HAVING, COUNT, window functions, joins y fan-out, EXPLAIN ANALYZE, CTE y almacenes columnares.">
+<meta property="og:image" content="https://itinterviewcoach.com/og-image.png">
+
+<!-- Schema.org Article -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Preguntas de entrevista SQL con respuestas: Junior, Middle y Senior",
+  "description": "14 preguntas de entrevista SQL para analistas con respuestas breves, de Junior a Senior: WHERE y HAVING, COUNT, window functions, joins y fan-out, EXPLAIN ANALYZE, CTE y almacenes columnares.",
+  "inLanguage": "es",
+  "url": "https://itinterviewcoach.com/es/preguntas-entrevista-sql/",
+  "author": {
+    "@type": "Organization",
+    "name": "IT Interview Coach",
+    "url": "https://itinterviewcoach.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "IT Interview Coach",
+    "url": "https://itinterviewcoach.com"
+  }
+}
+</script>
+<style>
+  :root {
+    --bg: #1d242b;
+    --bg2: #232e38;
+    --bg3: #2a3646;
+    --border: #2e3d4e;
+    --text: #f9fafb;
+    --muted: #8899bb;
+    --accent: #5065b9;
+    --accent2: #afcbfd;
+    --warn: #ff6b35;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Sora', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 48px 48px;
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 48px;
+    background: rgba(10,12,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  .article-hero {
+    position: relative;
+    z-index: 1;
+    padding: 160px 48px 40px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .breadcrumbs {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+
+  .breadcrumbs a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .breadcrumbs a:hover { color: var(--accent2); }
+
+  h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 20px;
+  }
+
+  h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .article-lead {
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 640px;
+    margin-bottom: 8px;
+  }
+
+  article {
+    position: relative;
+    z-index: 1;
+    padding: 40px 48px 80px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  article h2 {
+    font-size: clamp(24px, 3.2vw, 32px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin: 56px 0 20px;
+  }
+
+  article h2::before {
+    content: '// ';
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.7em;
+  }
+
+  article h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 36px 0 14px;
+    letter-spacing: -0.01em;
+  }
+
+  article p {
+    font-size: 15px;
+    color: #c5cede;
+    margin-bottom: 18px;
+    max-width: 720px;
+  }
+
+  article strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  article ul, article ol {
+    margin: 0 0 18px 22px;
+    max-width: 700px;
+  }
+
+  article li {
+    font-size: 15px;
+    color: #c5cede;
+    margin-bottom: 10px;
+  }
+
+  article li::marker {
+    color: var(--accent);
+  }
+
+  .info-block {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    padding: 20px 28px;
+    margin: 28px 0;
+    max-width: 720px;
+  }
+
+  .info-block p {
+    margin-bottom: 0;
+    font-size: 14px;
+  }
+
+  /* TOPIC GRID */
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin: 24px 0;
+    max-width: 720px;
+  }
+
+  .topic-card {
+    background: var(--bg);
+    padding: 22px 24px;
+    transition: background 0.2s;
+  }
+
+  .topic-card:hover { background: var(--bg2); }
+
+  .topic-card h4 {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+    letter-spacing: 0.02em;
+  }
+
+  .topic-card p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 0;
+    line-height: 1.6;
+  }
+
+  .example-q {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 18px 24px;
+    margin: 16px 0;
+    max-width: 720px;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .example-q .q-label {
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 10px;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .example-q .q-hint {
+    display: block;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .example-q .q-hint::before {
+    content: '→ Qué evalúa: ';
+    color: var(--accent2);
+  }
+
+  .cta-block {
+    background: var(--bg3);
+    border: 1px solid var(--accent);
+    padding: 40px;
+    margin: 56px 0 0;
+    max-width: 720px;
+  }
+
+  .cta-block h3 {
+    margin-top: 0;
+    font-size: 22px;
+  }
+
+  .cta-block p {
+    margin-bottom: 24px;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--accent);
+    color: #000;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(80,101,185,0.35); }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 24px;
+    max-width: 720px;
+  }
+
+  .faq-item {
+    background: var(--bg);
+    padding: 24px 28px;
+    transition: background 0.2s;
+  }
+
+  .faq-item:hover { background: var(--bg2); }
+
+  .faq-q {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.01em;
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+
+  .faq-q::before {
+    content: 'Q: ';
+    color: var(--accent);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+
+  .faq-a {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 24px;
+    max-width: 720px;
+  }
+
+  .related-card {
+    background: var(--bg);
+    padding: 24px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .related-card:hover { background: var(--bg3); }
+
+  .related-card .rc-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .related-card .rc-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  footer {
+    position: relative; z-index: 1;
+    border-top: 1px solid var(--border);
+    padding: 40px 48px;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  .footer-info {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 2;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .footer-links a {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--accent); }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .article-hero, article { padding-left: 24px; padding-right: 24px; }
+    footer { padding: 32px 24px; flex-direction: column; }
+    h1 { font-size: 32px; }
+  }
+
+  .example-q .q-answer {
+    display: block;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .example-q .q-answer::before {
+    content: 'Respuesta breve: ';
+    color: var(--accent2);
+    font-weight: 700;
+  }
+  .example-q .q-text { display: block; font-weight: 400; }
+  .example-q .q-answer::before { font-family: var(--mono); font-size: 12px; }
+</style><script data-goatcounter="https://itinterviewcoach.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+
+<nav>
+  <a href="/es/" class="nav-logo">IT_INTERVIEW_COACH</a>
+  <ul class="nav-links">
+    <li><a href="/es/#features">Funciones</a></li>
+    <li><a href="/es/#pricing">Precios</a></li>
+    <li><a href="/es/#faq">FAQ</a></li>
+    <li><a href="/ru/data-analyst-interview/" style="color:var(--muted);font-size:13px;">RU</a></li>
+    <li><a href="/" style="color:var(--muted);font-size:13px;">EN</a></li>
+  </ul>
+</nav>
+
+<div class="article-hero">
+  <div class="breadcrumbs"><a href="/es/">IT Interview Coach</a> / <a href="/es/data-analyst-interview/">Data Analyst</a> / Preguntas</div>
+  <h1>Preguntas de entrevista SQL <em>con respuestas</em></h1>
+  <p class="article-lead">14 preguntas del banco revisado de IT Interview Coach, de Junior a Senior: WHERE y HAVING, COUNT, window functions, joins y fan-out, EXPLAIN ANALYZE, CTE y almacenes columnares. Cada una con una respuesta breve que recoge lo que el entrevistador espera oír.</p>
+  <p style="margin-top:24px"><a data-goatcounter-click="tg-src_web_preguntas-sql_es-top" href="https://t.me/ITInterviewCoach_Bot?start=src_web_preguntas-sql_es" class="btn-primary" style="margin-right:14px">▶ Practicar gratis en Telegram</a><span style="display:inline-block;margin-top:8px;color:var(--muted);font-size:14px">Primera sesión sin pago</span></p>
+</div>
+
+<article>
+
+<h2>Cómo usar estas preguntas</h2>
+
+<p>Antes de leer la respuesta, contesta en voz alta como en una entrevista real: en uno o dos minutos y con tus propias palabras. Después compara: las respuestas breves recogen los puntos que el entrevistador suele esperar, no un texto para memorizar. Si en una pregunta te faltan dos o más de esos puntos, ese tema merece repaso.</p>
+
+<h2>Junior — conceptos básicos</h2>
+
+<div class="example-q">
+  <span class="q-label">SQL · Junior</span>
+  <span class="q-text">¿En qué se diferencian WHERE y HAVING y en qué caso no puedes evitar usar HAVING?</span>
+  <span class="q-answer">WHERE filtra filas individuales antes de agrupar; HAVING filtra grupos después de calcular la agregación. Por eso puedes escribir HAVING COUNT(*) &gt; 5 o HAVING SUM(amount) &gt; 1000, pero no puedes poner un agregado en WHERE. Regla práctica: todo lo que se pueda va en WHERE, porque elimina filas antes y la consulta hace menos trabajo; HAVING solo para condiciones sobre valores agregados.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">SQL · Junior</span>
+  <span class="q-text">¿En qué se diferencian COUNT(*), COUNT(column) y COUNT(DISTINCT column)?</span>
+  <span class="q-answer">COUNT(*) cuenta todas las filas del grupo, incluidas las que tienen NULL. COUNT(columna) cuenta solo las filas donde esa columna no es NULL, así que puede dar menos que COUNT(*). COUNT(DISTINCT columna) cuenta los valores distintos no nulos. Consecuencia típica para un analista: tras un join que multiplica filas, COUNT(*) da eventos inflados, mientras que COUNT(DISTINCT user_id) sigue dando el número correcto de usuarios; y una columna con muchos NULL hace que COUNT(columna) se quede corto sin avisar.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">SQL · Junior</span>
+  <span class="q-text">¿Qué es una window function en SQL y en qué se diferencia de una agregación normal con GROUP BY?</span>
+  <span class="q-answer">Una window function calcula un valor sobre un conjunto de filas relacionadas con la fila actual (la ventana) sin colapsarlas: cada fila de entrada sigue en el resultado y recibe una columna calculada extra. GROUP BY, en cambio, reduce muchas filas a una por grupo. Así, SUM(amount) OVER (PARTITION BY user_id) conserva cada pedido y añade al lado el total del usuario, mientras que SUM(amount) … GROUP BY user_id devuelve una fila por usuario. OVER define qué filas mira la función.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">SQL · Junior</span>
+  <span class="q-text">¿En qué se diferencian ROW_NUMBER, RANK y DENSE_RANK cuando la columna de orden tiene valores repetidos?</span>
+  <span class="q-answer">Las tres numeran las filas dentro de una partición según el orden dado, pero tratan los empates de forma distinta. ROW_NUMBER siempre da números distintos y consecutivos: las filas empatadas reciben números diferentes y el orden entre ellas es arbitrario si no añades un desempate en ORDER BY. RANK da el mismo número a los empates y luego salta valores (1, 2, 2, 4). DENSE_RANK da el mismo número sin saltar (1, 2, 2, 3). ROW_NUMBER cuando necesitas exactamente una fila por grupo (top-1 por usuario); RANK o DENSE_RANK cuando los empates deben compartir puesto.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">SQL · Junior</span>
+  <span class="q-text">¿Qué es una CTE (la cláusula WITH) y por qué la usarías en lugar de una subconsulta anidada?</span>
+  <span class="q-answer">Una CTE es un resultado temporal con nombre, definido con WITH y referenciado por ese nombre más adelante en la misma sentencia. La razón principal para usarla es la legibilidad: una consulta analítica larga se divide en pasos con nombre que se leen de arriba abajo, en lugar de subconsultas anidadas en tres niveles. Además, el mismo resultado intermedio se puede referenciar más de una vez y cada paso se puede probar por separado. Es una herramienta para nombrar y estructurar, no una capacidad nueva: una CTE no recursiva siempre se puede escribir como subconsulta.</span>
+</div>
+
+<h2>Middle — cómo funciona por dentro y qué elegir</h2>
+
+<div class="example-q">
+  <span class="q-label">SQL · Middle</span>
+  <span class="q-text">Explica la diferencia entre ROWS BETWEEN y RANGE BETWEEN en el frame de una window function, y di cuál es el frame por defecto cuando OVER lleva ORDER BY pero no se escribe la cláusula de frame.</span>
+  <span class="q-answer">ROWS cuenta filas físicas respecto a la fila actual; RANGE trabaja con los valores de la expresión de ORDER BY, así que todas las filas con el mismo valor de orden entran juntas en el frame. Si hay ORDER BY y no se escribe frame, el frame por defecto es RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW: un total acumulado sobre una columna de día con varias filas por día salta de golpe todo el día, no fila a fila. Sin ORDER BY, el frame por defecto es toda la partición. En la práctica, con claves de orden no únicas ROWS y RANGE dan resultados distintos sin avisar, y lo que la gente suele querer es ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">SQL · Middle</span>
+  <span class="q-text">Explica cómo la cardinalidad de la clave de join en cada lado determina el número de filas del resultado, y qué ocurre con SUM y COUNT DISTINCT cuando unes una tabla de hechos a una dimensión que resulta no ser única por esa clave.</span>
+  <span class="q-answer">El número de filas depende de la multiplicidad de coincidencias: por cada fila de la izquierda, el resultado tiene tantas filas como coincidencias a la derecha; 1:1 conserva el recuento, 1:N lo multiplica y N:M lo multiplica por pares. Si la dimensión no es única por la clave de join (dos filas para el mismo product_id por un historial SCD2 o una carga mala), cada fila de hechos se duplica y SUM(amount) se infla exactamente por ese factor, sin ningún error. COUNT(DISTINCT order_id) sobrevive a la duplicación y es la comprobación estándar; COUNT(*) no. Buenas prácticas: conocer el grano de ambas tablas, verificar la unicidad con GROUP BY clave HAVING COUNT(*) &gt; 1, agregar el lado «muchos» al grano necesario antes del join y comparar el recuento de filas antes y después de cada join.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">SQL · Middle</span>
+  <span class="q-text">Necesitas la última fila por usuario de una tabla de eventos con 300 millones de filas. Compara ROW_NUMBER con filtro, una subconsulta correlacionada sobre MAX(created_at) y DISTINCT ON, y di cuál llevarías a producción y por qué.</span>
+  <span class="q-answer">ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY created_at DESC) filtrado a rn = 1 es portable y se lee bien, pero ordena toda la tabla: la ventana se calcula antes de descartar el 99% de las filas. La subconsulta correlacionada sobre MAX (o un join con una tabla agrupada) puede usar un índice en (user_id, created_at) y tocar muchas menos filas, pero duplica los empates y lee la tabla dos veces. DISTINCT ON (user_id) … ORDER BY user_id, created_at DESC es solo de PostgreSQL, suele ser la más rápida de las tres con un índice adecuado y devuelve exactamente una fila por usuario. La elección es entre portabilidad y uso de índices: decide si existe un índice en (user_id, created_at DESC) y si la consulta debe correr en más de un motor. Y siempre un desempate determinista.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">SQL · Middle</span>
+  <span class="q-text">Un informe necesita totales por país, por país y dispositivo, y un total general en un mismo resultado. Compara GROUPING SETS o ROLLUP frente a un UNION ALL de tres consultas frente a calcular los subtotales en la herramienta de BI. ¿Qué guía tu elección?</span>
+  <span class="q-answer">GROUPING SETS o ROLLUP leen la fuente una vez y el motor produce todas las combinaciones pedidas: es la opción más barata y con menos riesgo de error si el motor la soporta. El coste es que el resultado mezcla granos, así que hace falta GROUPING() o una columna de nivel para distinguir «fila de total» de «país NULL». UNION ALL de tres consultas es lo más portable y explícito, pero lee la tabla de hechos una vez por bloque y diverge en cuanto alguien cambia un filtro solo en dos de los tres. Calcular los subtotales en la herramienta de BI simplifica el SQL, pero solo funciona si la herramienta recibe el detalle completo, y falla con muchos datos y con métricas no aditivas como recuentos distintos o ratios, que hay que calcular en cada nivel.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">SQL · Middle</span>
+  <span class="q-text">Léeme un plan de EXPLAIN ANALYZE como lo harías en la práctica: ¿qué te dicen las filas estimadas y las reales, qué significa una gran diferencia entre ambas y qué tipos de nodo te hacen sospechar del problema?</span>
+  <span class="q-answer">El plan se lee de abajo arriba y de dentro hacia fuera; cada nodo muestra las filas estimadas por el planificador y las reales, con el número de loops. Una gran diferencia entre estimadas y reales es la señal más informativa: las estadísticas del planificador están mal y todo método de join por encima de ese nodo se eligió sobre una premisa falsa. Causas habituales: estadísticas desactualizadas (ANALYZE), predicados correlacionados que el planificador trata como independientes, una función sobre la columna. Nodos sospechosos: Seq Scan sobre una tabla grande con un filtro selectivo; Nested Loop con muchas filas reales en el lado externo; Hash Join con más de un batch o un Sort con «external merge Disk», que significan que se desbordó work_mem; y un Filter que descarta la mayoría de las filas tras leerlas. EXPLAIN (ANALYZE, BUFFERS) muestra la I/O real. Un Seq Scan sobre una tabla que agregas entera es correcto.</span>
+</div>
+
+<h2>Senior — garantías, compromisos y casos límite</h2>
+
+<div class="example-q">
+  <span class="q-label">SQL · Senior</span>
+  <span class="q-text">Explica por qué COUNT(DISTINCT user_id) es caro a gran escala, qué se sacrifica realmente con el conteo aproximado (HyperLogLog, APPROX_COUNT_DISTINCT) y en qué casos rechazarías usar la versión aproximada.</span>
+  <span class="q-answer">Contar distintos de forma exacta exige guardar cada valor distinto visto, así que la memoria crece con la cardinalidad y la operación no se divide ni se combina barato: en un motor distribuido obliga a un shuffle por la columna contada y puede desbordar. HyperLogLog sustituye el conjunto por un sketch de tamaño fijo basado en los ceros iniciales de los valores hasheados: ocupa kilobytes sin importar la cardinalidad, se puede combinar (unión de sketches = sketch de la unión) y da un error relativo de ~1–2%. Se sacrifica la exactitud, y el error es relativo, no acotado por consulta: sirve para un gráfico de DAU de 10 millones y es peligroso en un segmento mediano donde el error absoluto supera la diferencia que intentas leer. La ventaja arquitectónica es la combinabilidad: guardar sketches por día y segmento permite contar usuarios distintos en cualquier rango sin volver a leer los eventos. Lo rechazaría en finanzas, facturación, cumplimiento o informes legales, en experimentos cuya diferencia es menor que el error, y donde dos cifras deben cuadrar exactamente con otro sistema; en segmentos pequeños el conteo exacto ya es barato. Solución práctica: sketches en la capa de agregación, conteo exacto bajo demanda y las cifras aproximadas marcadas como tales en la interfaz.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">SQL · Senior</span>
+  <span class="q-text">Explica por qué los consejos sobre índices de una base OLTP casi no se trasladan a un almacén columnar, y qué ocupa realmente el lugar de los índices allí.</span>
+  <span class="q-answer">Un índice en un row store es una estructura aparte que apunta a filas: gana cuando lees una fracción pequeña de filas y pierde cuando lees muchas. Las consultas analíticas suelen leer gran parte de las filas en pocas columnas, la carga opuesta. Un almacén columnar ya da lo que daba el índice: solo se leen las columnas referenciadas, comprimidas por columna. Lo que sustituye a los índices: particionado (normalmente por fecha, descarta archivos o bloques enteros), clustering o sort keys (orden físico para que los metadatos min/max por bloque permitan saltarlos: zone maps, skip indexes en ClickHouse, pruning de micro-particiones en Snowflake) y agregados materializados. Puntos senior: el pruning solo funciona si el predicado es aplicable a la clave de partición u orden (una función, un cast o una conversión de zona horaria en el WHERE lo anula sin avisar); el clustering sirve a la consulta dominante, no a todas; y el pruning también es una palanca de coste, que en BigQuery on-demand se traduce directamente en dinero.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">Modelado · Senior</span>
+  <span class="q-text">Explica el fan-out en un esquema en estrella: qué le pasa a un SUM cuando unes una tabla de hechos con otra, por qué una métrica semiaditiva lo empeora y cómo demostrarías a un stakeholder que la cifra inflada es incorrecta.</span>
+  <span class="q-answer">El fan-out es una violación de grano: unir fact_orders (grano: pedido) con fact_shipments (grano: envío) por order_id multiplica cada pedido por su número de envíos, y SUM(order_amount) cuenta tres veces un pedido con tres envíos. La señal es el recuento de filas: si un join aumenta las filas por encima de las de la tabla izquierda, el grano cambió y toda medida aditiva de ese lado está mal. Las medidas semiaditivas lo empeoran: un saldo o un inventario no se puede sumar en el tiempo en absoluto. Patrones correctos: agregar cada hecho a un grano común y unir los agregados, o mantener los hechos separados y combinarlos mediante dimensiones conformadas. SUM(DISTINCT medida) no es una solución: deduplica valores, no filas, y dos pedidos distintos con el mismo importe se funden en uno. Para convencer al stakeholder: mostrar el recuento de filas antes y después del join, enseñar las filas de un pedido concreto con varios envíos y cuadrar el total con una fuente independiente (el libro contable o el informe del sistema origen).</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">SQL · Senior</span>
+  <span class="q-text">Explica qué determina realmente si un CTE referenciado tres veces se calcula una vez o tres, y a partir de ahí decide cómo controla tu equipo la materialización en sus modelos: qué fijas de forma explícita, qué dejas al planificador y a qué renuncias deliberadamente a la hora de hacerlo portable entre motores.</span>
+  <span class="q-answer">Históricamente PostgreSQL materializaba cada CTE: una barrera de optimización que impedía empujar dentro los predicados de la consulta externa. Desde PostgreSQL 12, una CTE referenciada una sola vez, no recursiva y sin efectos secundarios se inlinea por defecto, y MATERIALIZED / NOT MATERIALIZED fuerzan cualquiera de los dos comportamientos. La mayoría de motores analíticos (BigQuery, Snowflake, Spark, ClickHouse) tratan las CTE como definiciones tipo vista y las inlinean: una CTE referenciada tres veces suele calcularse tres veces. El mismo SQL significa «calcular una vez y reutilizar» en un motor y «tres veces» en otro. Por tanto: si la CTE es cara y se reutiliza, materializarla de forma deliberada (MATERIALIZED, tabla temporal o un modelo de dbt) en lugar de confiar en el planificador; si es barata y la filtra la consulta externa, dejar que se inlinee. Leer el plan en lugar de fiarse del folclore, y valorar la legibilidad.</span>
+</div>
+
+<h2>Ver también</h2>
+
+<div class="related-grid">
+  <a class="related-card" href="/es/data-analyst-interview/">
+    <span class="rc-label">SQL</span>
+    <span class="rc-title">Preparación para la entrevista de Data Analyst</span>
+  </a>
+  <a class="related-card" href="/es/preguntas-entrevista-devops/">
+    <span class="rc-label">DevOps · Preguntas</span>
+    <span class="rc-title">14 preguntas de entrevista DevOps con respuestas</span>
+  </a>
+  <a class="related-card" href="/es/mock-interview/">
+    <span class="rc-label">Entrevista simulada</span>
+    <span class="rc-title">Qué es una entrevista simulada y cómo transcurre</span>
+  </a>
+</div>
+
+<div class="cta-block">
+  <h3>Entrena con el resto de preguntas</h3>
+  <p>En el bot hay muchas más preguntas de SQL para tu nivel. Respondes por escrito o por voz y recibes una evaluación de cada respuesta y un análisis de tus temas débiles al terminar la sesión.</p>
+  <a data-goatcounter-click="tg-src_web_preguntas-sql_es" href="https://t.me/ITInterviewCoach_Bot?start=src_web_preguntas-sql_es" class="btn-primary">▶ Empezar a entrenar</a>
+</div>
+
+</article>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-info">
+    IT Interview Coach<br>
+    Aleksandr Nifontov · Empresario individual · Georgia · NIF 300455148<br>
+    itinterviewcoach@outlook.com · @ITInterviewCoachSupport_bot
+  </div>
+  <div class="footer-links">
+    <a href="/legal/privacy-policy">Política de privacidad</a>
+    <a href="/legal/terms-of-service">Términos de servicio</a>
+    <a href="/legal/public-offer">Oferta pública</a>
+    <a href="/legal/pricing">Precios</a>
+  </div>
+</footer>
+
+</body>
+</html>

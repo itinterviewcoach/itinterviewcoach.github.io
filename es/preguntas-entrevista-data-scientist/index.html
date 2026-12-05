@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Preguntas de entrevista Data Scientist con respuestas: Junior, Middle y Senior | IT Interview Coach</title>
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="description" content="14 preguntas de entrevista de Data Scientist y ML con respuestas breves, de Junior a Senior: overfitting, precision y recall, regularización, validación cruzada, encoding, ROC-AUC, MAE y RMSE.">
+<link rel="canonical" href="https://itinterviewcoach.com/es/preguntas-entrevista-data-scientist/">
+<link rel="alternate" hreflang="es" href="https://itinterviewcoach.com/es/preguntas-entrevista-data-scientist/">
+<meta name="robots" content="index, follow">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://itinterviewcoach.com/es/preguntas-entrevista-data-scientist/">
+<meta property="og:title" content="Preguntas de entrevista Data Scientist con respuestas: Junior, Middle y Senior">
+<meta property="og:description" content="14 preguntas de entrevista de Data Scientist y ML con respuestas breves, de Junior a Senior: overfitting, precision y recall, regularización, validación cruzada, encoding, ROC-AUC, MAE y RMSE.">
+<meta property="og:image" content="https://itinterviewcoach.com/og-image.png">
+
+<!-- Schema.org Article -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Preguntas de entrevista Data Scientist con respuestas: Junior, Middle y Senior",
+  "description": "14 preguntas de entrevista de Data Scientist y ML con respuestas breves, de Junior a Senior: overfitting, precision y recall, regularización, validación cruzada, encoding, ROC-AUC, MAE y RMSE.",
+  "inLanguage": "es",
+  "url": "https://itinterviewcoach.com/es/preguntas-entrevista-data-scientist/",
+  "author": {
+    "@type": "Organization",
+    "name": "IT Interview Coach",
+    "url": "https://itinterviewcoach.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "IT Interview Coach",
+    "url": "https://itinterviewcoach.com"
+  }
+}
+</script>
+<style>
+  :root {
+    --bg: #1d242b;
+    --bg2: #232e38;
+    --bg3: #2a3646;
+    --border: #2e3d4e;
+    --text: #f9fafb;
+    --muted: #8899bb;
+    --accent: #5065b9;
+    --accent2: #afcbfd;
+    --warn: #ff6b35;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Sora', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 48px 48px;
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 48px;
+    background: rgba(10,12,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  .article-hero {
+    position: relative;
+    z-index: 1;
+    padding: 160px 48px 40px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .breadcrumbs {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+
+  .breadcrumbs a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .breadcrumbs a:hover { color: var(--accent2); }
+
+  h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 20px;
+  }
+
+  h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .article-lead {
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 640px;
+    margin-bottom: 8px;
+  }
+
+  article {
+    position: relative;
+    z-index: 1;
+    padding: 40px 48px 80px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  article h2 {
+    font-size: clamp(24px, 3.2vw, 32px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin: 56px 0 20px;
+  }
+
+  article h2::before {
+    content: '// ';
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.7em;
+  }
+
+  article h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 36px 0 14px;
+    letter-spacing: -0.01em;
+  }
+
+  article p {
+    font-size: 15px;
+    color: #c5cede;
+    margin-bottom: 18px;
+    max-width: 720px;
+  }
+
+  article strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  article ul, article ol {
+    margin: 0 0 18px 22px;
+    max-width: 700px;
+  }
+
+  article li {
+    font-size: 15px;
+    color: #c5cede;
+    margin-bottom: 10px;
+  }
+
+  article li::marker {
+    color: var(--accent);
+  }
+
+  .info-block {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    padding: 20px 28px;
+    margin: 28px 0;
+    max-width: 720px;
+  }
+
+  .info-block p {
+    margin-bottom: 0;
+    font-size: 14px;
+  }
+
+  /* TOPIC GRID */
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin: 24px 0;
+    max-width: 720px;
+  }
+
+  .topic-card {
+    background: var(--bg);
+    padding: 22px 24px;
+    transition: background 0.2s;
+  }
+
+  .topic-card:hover { background: var(--bg2); }
+
+  .topic-card h4 {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+    letter-spacing: 0.02em;
+  }
+
+  .topic-card p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 0;
+    line-height: 1.6;
+  }
+
+  .example-q {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 18px 24px;
+    margin: 16px 0;
+    max-width: 720px;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .example-q .q-label {
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 10px;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .example-q .q-hint {
+    display: block;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .example-q .q-hint::before {
+    content: '→ Qué evalúa: ';
+    color: var(--accent2);
+  }
+
+  .cta-block {
+    background: var(--bg3);
+    border: 1px solid var(--accent);
+    padding: 40px;
+    margin: 56px 0 0;
+    max-width: 720px;
+  }
+
+  .cta-block h3 {
+    margin-top: 0;
+    font-size: 22px;
+  }
+
+  .cta-block p {
+    margin-bottom: 24px;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--accent);
+    color: #000;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(80,101,185,0.35); }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 24px;
+    max-width: 720px;
+  }
+
+  .faq-item {
+    background: var(--bg);
+    padding: 24px 28px;
+    transition: background 0.2s;
+  }
+
+  .faq-item:hover { background: var(--bg2); }
+
+  .faq-q {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.01em;
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+
+  .faq-q::before {
+    content: 'Q: ';
+    color: var(--accent);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+
+  .faq-a {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 24px;
+    max-width: 720px;
+  }
+
+  .related-card {
+    background: var(--bg);
+    padding: 24px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .related-card:hover { background: var(--bg3); }
+
+  .related-card .rc-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .related-card .rc-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  footer {
+    position: relative; z-index: 1;
+    border-top: 1px solid var(--border);
+    padding: 40px 48px;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  .footer-info {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 2;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .footer-links a {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--accent); }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .article-hero, article { padding-left: 24px; padding-right: 24px; }
+    footer { padding: 32px 24px; flex-direction: column; }
+    h1 { font-size: 32px; }
+  }
+
+  .example-q .q-answer {
+    display: block;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .example-q .q-answer::before {
+    content: 'Respuesta breve: ';
+    color: var(--accent2);
+    font-weight: 700;
+  }
+  .example-q .q-text { display: block; font-weight: 400; }
+  .example-q .q-answer::before { font-family: var(--mono); font-size: 12px; }
+</style><script data-goatcounter="https://itinterviewcoach.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+
+<nav>
+  <a href="/es/" class="nav-logo">IT_INTERVIEW_COACH</a>
+  <ul class="nav-links">
+    <li><a href="/es/#features">Funciones</a></li>
+    <li><a href="/es/#pricing">Precios</a></li>
+    <li><a href="/es/#faq">FAQ</a></li>
+    <li><a href="/ru/ml-interview/" style="color:var(--muted);font-size:13px;">RU</a></li>
+    <li><a href="/" style="color:var(--muted);font-size:13px;">EN</a></li>
+  </ul>
+</nav>
+
+<div class="article-hero">
+  <div class="breadcrumbs"><a href="/es/">IT Interview Coach</a> / <a href="/es/ml-interview/">Entrevista de ML</a> / Preguntas</div>
+  <h1>Preguntas de entrevista Data Scientist <em>con respuestas</em></h1>
+  <p class="article-lead">14 preguntas del banco revisado de IT Interview Coach, de Junior a Senior: overfitting, precision y recall, regularización, validación cruzada, encoding de features, ROC-AUC, MAE y RMSE. Cada una con una respuesta breve que recoge lo que el entrevistador espera oír.</p>
+  <p style="margin-top:24px"><a data-goatcounter-click="tg-src_web_preguntas-data-scientist_es-top" href="https://t.me/ITInterviewCoach_Bot?start=src_web_preguntas-data-scientist_es" class="btn-primary" style="margin-right:14px">▶ Practicar gratis en Telegram</a><span style="display:inline-block;margin-top:8px;color:var(--muted);font-size:14px">Primera sesión sin pago</span></p>
+</div>
+
+<article>
+
+<h2>Cómo usar estas preguntas</h2>
+
+<p>Antes de leer la respuesta, contesta en voz alta como en una entrevista real: en uno o dos minutos y con tus propias palabras. Después compara: las respuestas breves recogen los puntos que el entrevistador suele esperar, no un texto para memorizar. Si en una pregunta te faltan dos o más de esos puntos, ese tema merece repaso.</p>
+
+<h2>Junior — conceptos básicos</h2>
+
+<div class="example-q">
+  <span class="q-label">Evaluación de modelos · Junior</span>
+  <span class="q-text">¿Qué es el overfitting y cómo lo reconocerías?</span>
+  <span class="q-answer">El overfitting es cuando el modelo aprende demasiado bien los datos de entrenamiento, incluido su ruido y sus particularidades: funciona muy bien en el conjunto de entrenamiento y mal en datos nuevos. Se reconoce por una gran diferencia entre el rendimiento en entrenamiento y en validación o test: métrica alta en train, mucho más baja en test. Significa que el modelo memorizó en lugar de generalizar; es habitual con modelos demasiado complejos o con pocos datos.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">Evaluación de modelos · Junior</span>
+  <span class="q-text">¿Cuál es la diferencia entre precision y recall en un clasificador?</span>
+  <span class="q-answer">Las dos describen el rendimiento sobre la clase positiva, pero responden a preguntas distintas. Precision: de todo lo que el modelo predijo como positivo, qué fracción lo era de verdad, TP / (TP + FP); penaliza las falsas alarmas. Recall: de todo lo que es positivo en realidad, qué fracción detectó el modelo, TP / (TP + FN); penaliza lo que se escapa. Precision alta significa pocos falsos positivos, recall alto pocos falsos negativos, y normalmente mejorar una empeora la otra.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">Algoritmos de ML · Junior</span>
+  <span class="q-text">¿Qué es un Random Forest y para qué entrenar muchos árboles en vez de uno solo?</span>
+  <span class="q-answer">Un Random Forest es un ensamble de muchos árboles de decisión cuyas predicciones se combinan: voto mayoritario en clasificación, media en regresión. Cada árbol se entrena con una muestra bootstrap aleatoria de las filas y, en cada división, considera un subconjunto aleatorio de features, así que los árboles son distintos entre sí. Un solo árbol profundo es inestable y sobreajusta; promediar muchos árboles variados compensa sus errores individuales y da predicciones más precisas y estables. A cambio se pierde la legibilidad de un único árbol.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">Algoritmos de ML · Junior</span>
+  <span class="q-text">¿Qué es la regularización y para qué sirve? ¿Qué le pasa al modelo si la quitas?</span>
+  <span class="q-answer">La regularización añade a la función de pérdida una penalización por el tamaño de los coeficientes, para desalentar pesos demasiado grandes. Sirve para evitar el overfitting y ayudar al modelo a generalizar, sobre todo con muchas features o pocos datos. Sin ella el modelo puede ajustarse al ruido del entrenamiento, con coeficientes grandes e inestables y peor rendimiento en datos nuevos. Las formas habituales: L2, que encoge los pesos hacia cero, y L1, que puede dejar algunos exactamente en cero.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">Feature engineering · Junior</span>
+  <span class="q-text">¿Qué es el one-hot encoding?</span>
+  <span class="q-answer">El one-hot encoding convierte una feature categórica en varias columnas binarias (0/1), una por cada valor de la categoría: en cada fila vale 1 la columna de su categoría y 0 las demás (por ejemplo, color → is_red, is_green, is_blue). Representa la categoría sin implicar orden ni relación numérica entre valores, por eso encaja con categorías nominales y con modelos lineales o basados en distancias. El inconveniente: añade una columna por valor, lo que explota con features de alta cardinalidad.</span>
+</div>
+
+<h2>Middle — cómo funciona por dentro y qué elegir</h2>
+
+<div class="example-q">
+  <span class="q-label">Evaluación de modelos · Middle</span>
+  <span class="q-text">¿Cuándo basta un solo split train/val/test y cuándo conviene correr k-fold? Ata la respuesta al tamaño de los datos, el costo de cómputo y cuánto confías en una sola estimación.</span>
+  <span class="q-answer">K-fold usa todos los datos para entrenar y validar a través de los folds y da una estimación con menos varianza, además de una idea de su dispersión, a cambio de k veces más cómputo; compensa con datasets pequeños o medianos, donde un solo split es ruidoso. Un único hold-out basta cuando hay muchos datos (el split ya es una estimación fiable), cuando entrenar es caro o para iterar rápido. En cualquier caso se mantiene aparte un conjunto de test final que no se toca.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">Evaluación de modelos · Middle</span>
+  <span class="q-text">¿Cómo decides si hace falta agregar complejidad al modelo o reforzar la regularización, y cómo guía esa decisión el bias-variance trade-off?</span>
+  <span class="q-answer">Primero hay que diagnosticar dónde estás en el trade-off sesgo-varianza. Si el error de entrenamiento ya es bajo pero el de validación es mucho mayor (alta varianza): más regularización, un modelo más simple o más datos. Si el propio error de entrenamiento es alto (alto sesgo): más complejidad o features, o menos regularización; añadir regularización ahí solo lo empeora. Más complejidad baja el sesgo y sube la varianza, y al revés, así que el paso correcto depende de qué error domina, según la diferencia entre train y validación.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">Feature engineering · Middle</span>
+  <span class="q-text">Para imputar una feature numérica, ¿cuándo rellenas con la media y cuándo con la mediana (y qué haces con las categóricas)? ¿Qué propiedad de la feature lo decide?</span>
+  <span class="q-answer">La mediana para features numéricas sesgadas o con outliers: la media se desplaza hacia la cola y rellenaría con un valor poco representativo, mientras que la mediana es robusta y queda cerca del valor típico. La media es aceptable para features aproximadamente simétricas y sin outliers. Para las categóricas, la moda o una categoría explícita de «falta». Cualquier imputación con un solo valor reduce la varianza y debilita la feature, así que en las importantes conviene imputar con un modelo o añadir un indicador de valor faltante. Deciden la forma de la distribución, los outliers y el tipo de feature.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">Algoritmos de ML · Middle</span>
+  <span class="q-text">Tienes una regresión logística con ~300 features, muchas correlacionadas, y el negocio quiere una lista corta de factores. ¿Cuándo eliges L1 (Lasso) y cuándo L2 (Ridge), y qué le hace cada regularización a las features correlacionadas?</span>
+  <span class="q-answer">L1 lleva coeficientes exactamente a cero y produce una lista corta y dispersa de factores, pero en un grupo de features correlacionadas suele quedarse con una de forma arbitraria y anular las demás. L2 encoge los coeficientes de forma suave hacia cero sin llegar a cero, conserva todas las features y reparte el peso entre las correlacionadas: coeficientes más estables, pero sin selección automática. L1 cuando necesitas un subconjunto compacto e interpretable; L2 cuando quieres estabilidad y conservar toda la señal; elastic net como término medio.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">Feature engineering · Middle</span>
+  <span class="q-text">Para una feature categórica de alta cardinalidad, ¿cuándo usas frequency (count) encoding y cuándo target encoding? ¿Qué capta cada uno y cuál es el riesgo de cada uno?</span>
+  <span class="q-answer">Frequency encoding sustituye cada nivel por su frecuencia: capta popularidad o rareza en una columna sin usar el target, así que no hay fuga y es barato, pero no dice nada de la relación del nivel con el target y junta niveles con la misma frecuencia. Target encoding sustituye el nivel por un estadístico del target (suavizado y out-of-fold): capta directamente la relación nivel → target y suele ser más fuerte, pero filtra el target y sobreajusta los niveles raros si no se hace con cross-fitting y suavizado. Frequency cuando la popularidad aporta señal o quieres algo seguro; target cuando importa la asociación con el target y puedes aplicar out-of-fold y suavizado. A menudo se usan juntos.</span>
+</div>
+
+<h2>Senior — garantías, compromisos y casos límite</h2>
+
+<div class="example-q">
+  <span class="q-label">Algoritmos de ML · Senior</span>
+  <span class="q-text">Sobre el mismo dataset tabular, ¿cuándo eliges Random Forest y cuándo gradient boosting? Explica qué le hace cada uno al bias y a la varianza, y qué implica eso para labels ruidosos y el esfuerzo de tuning.</span>
+  <span class="q-answer">Random Forest es bagging: promedia árboles profundos, de bajo sesgo y alta varianza, entrenados de forma independiente, así que ataca sobre todo la varianza y es difícil sobreajustar añadiendo árboles; es robusto a labels ruidosos y tolera bien los hiperparámetros. Gradient boosting ajusta árboles poco profundos en secuencia sobre los residuos y baja el sesgo de forma agresiva: suele ganar en precisión, pero es sensible a la learning rate y al número de árboles, y aprenderá el ruido de los labels si no se regulariza y se usa early stopping. RF para un baseline fuerte, de poco mantenimiento y robusto al ruido; boosting cuando puedes permitirte el tuning y necesitas la precisión extra.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">Evaluación de modelos · Senior</span>
+  <span class="q-text">¿Qué mide realmente ROC-AUC como probabilidad, y por qué es a la vez independiente del umbral e invariante al balance de clases del test? Explica la mecánica y qué oculta esa invariancia.</span>
+  <span class="q-answer">ROC-AUC es la probabilidad de que un positivo elegido al azar reciba una puntuación mayor que un negativo elegido al azar: una medida pura de ranking, equivalente al estadístico U de Mann-Whitney. No depende del umbral porque integra todos los umbrales, toda la curva ROC, en lugar de fijar uno. Es invariante a la proporción de clases porque el TPR se calcula solo sobre positivos y el FPR solo sobre negativos, cada uno normalizado dentro de su clase. Esa invariancia oculta el impacto real: ignora cuántos negativos hay, así que no dice nada de la precision ni de si existe algún umbral con un volumen aceptable de falsos positivos.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">Evaluación de modelos · Senior</span>
+  <span class="q-text">Para un modelo de regresión sobre un target con picos grandes ocasionales, ¿cuándo reportas y optimizas MAE y cuándo RMSE? Explica qué dice cada métrica sobre cómo tratas los errores grandes.</span>
+  <span class="q-answer">RMSE eleva los errores al cuadrado antes de promediar, así que los errores grandes lo dominan, y optimizarlo hace que el modelo se esfuerce por evitar fallos grandes: tiene sentido cuando un solo error grande es desproporcionadamente caro. MAE pondera todos los errores linealmente: es robusto a los picos ocasionales y refleja la magnitud típica del error. Con un target con picos, RMSE sube por los picos y premia un modelo que se cubre hacia ellos, mientras que MAE sigue representando el caso típico. Se elige según si el coste del error para el negocio es más o menos lineal (MAE) o crece más rápido que el tamaño del error (RMSE), y conviene reportar ambas: su diferencia indica errores de cola pesada.</span>
+</div>
+
+<div class="example-q">
+  <span class="q-label">Feature engineering · Senior</span>
+  <span class="q-text">Explica mecánicamente por qué el target (mean) encoding ingenuo filtra el target y sobreajusta, sobre todo en categorías raras, y por qué la codificación out-of-fold más el suavizado lo arreglan.</span>
+  <span class="q-answer">El target encoding ingenuo calcula el valor de cada nivel con el target de las mismas filas con las que luego se entrena el modelo, así que la feature de cada fila ya contiene información de su propio label: el modelo puede leer la respuesta a través de la codificación. Es una fuga que infla las métricas de entrenamiento y de CV y no generaliza. Es peor en niveles raros: un nivel visto pocas veces queda dominado por esos pocos targets y, en el extremo, un nivel único codifica exactamente su propio label. La codificación out-of-fold calcula el valor de cada fila solo con los otros folds, así que una fila nunca ve su propio target; el suavizado acerca la media del nivel a la media global en proporción a lo pocas que sean sus observaciones. Juntos eliminan la fuga y la varianza de los niveles raros.</span>
+</div>
+
+<h2>Ver también</h2>
+
+<div class="related-grid">
+  <a class="related-card" href="/es/ml-interview/">
+    <span class="rc-label">Data Science</span>
+    <span class="rc-title">Preparación para la entrevista de ML: temas y estrategia</span>
+  </a>
+  <a class="related-card" href="/es/preguntas-entrevista-sql/">
+    <span class="rc-label">SQL · Preguntas</span>
+    <span class="rc-title">14 preguntas de entrevista SQL con respuestas</span>
+  </a>
+  <a class="related-card" href="/es/mock-interview/">
+    <span class="rc-label">Entrevista simulada</span>
+    <span class="rc-title">Qué es una entrevista simulada y cómo transcurre</span>
+  </a>
+</div>
+
+<div class="cta-block">
+  <h3>Entrena con el resto de preguntas</h3>
+  <p>En el bot hay muchas más preguntas de Data Scientist para tu nivel. Respondes por escrito o por voz y recibes una evaluación de cada respuesta y un análisis de tus temas débiles al terminar la sesión.</p>
+  <a data-goatcounter-click="tg-src_web_preguntas-data-scientist_es" href="https://t.me/ITInterviewCoach_Bot?start=src_web_preguntas-data-scientist_es" class="btn-primary">▶ Empezar a entrenar</a>
+</div>
+
+</article>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-info">
+    IT Interview Coach<br>
+    Aleksandr Nifontov · Empresario individual · Georgia · NIF 300455148<br>
+    itinterviewcoach@outlook.com · @ITInterviewCoachSupport_bot
+  </div>
+  <div class="footer-links">
+    <a href="/legal/privacy-policy">Política de privacidad</a>
+    <a href="/legal/terms-of-service">Términos de servicio</a>
+    <a href="/legal/public-offer">Oferta pública</a>
+    <a href="/legal/pricing">Precios</a>
+  </div>
+</footer>
+
+</body>
+</html>
